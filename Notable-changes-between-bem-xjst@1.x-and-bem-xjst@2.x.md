@@ -61,14 +61,14 @@ It is now required to specify block predicate (`block('...')`) in every template
 **VALID:**
 ```js
 block('b1')(
-  tag('a'),
+  tag()('a'),
   content()({ block: 'b2' })
 );
 ```
 
 **INVALID:**
 ```js
-tag('a');
+match(function() { return this.my.custom.match }).tag()('a');
 ```
 
 ## `this._str` is gone
