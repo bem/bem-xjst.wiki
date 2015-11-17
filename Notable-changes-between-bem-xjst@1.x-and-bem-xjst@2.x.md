@@ -1,5 +1,20 @@
 With new compiler came new responsibility, the following breaking (or just surprising) changes were made.
 
+Contents:
+- [return values](#user-content-return-values)
+- [`this._` no more](#user-content-this_-no-more)
+- [`mode('')` no more](#user-content-mode-no-more)
+- [`block(...)` is required in all templates](#user-content-block-is-required-in-all-templates)
+- [`this._str` is gone](#user-content-this_str-is-gone)
+- [`elemMatch()` and `this.elem` changes](#user-content-elemmatch-and-thiselem-changes)
+- [`apply()` behaves slightly different](#user-content-apply-behaves-slightly-different)
+- [`applyNext()` don't use guard-flags to prevent executing template in nested ](#user-content-applynext-dont-use-guard-flags-to-prevent-executing-template-in-nested)
+- [Static objects shortcuts in mix, content, etc.](#user-content-static-objects-shortcuts-in-mix-content-etc)
+- [`once()` helper to apply template just once](#user-content-once-helper-to-apply-template-just-once)
+- [`wrap()` helper for wrapping](#user-content-wrap-helper-for-wrapping)
+- [`replace()` helper for replacing](#user-content-replace-helper-for-replacing)
+
+
 ## return values
 
 Default (`def()`) mode of templates MUST return a string now. This string will represent the result of the template execution and will be added to the final HTML output.
