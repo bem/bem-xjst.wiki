@@ -94,3 +94,164 @@ oninit(function(exports) {
 ```
 
 Blocks with overridden `def()` mode, will be flushed in a single chunk (including their contents), unless `.def().xjstOptions({ flush: true })` is used as a predicate.
+
+Guess we should add something like this:
+
+---
+
+## `elemMatch()` and `this.elem` changes
+
+There is no sense in `elemMatch()` since you can't test `this.elem` now. (More info?)
+
+## `apply()` behaves slightly different
+
+Since a notable performance jump `apply()` can't call custom modes in other blocks.
+
+```js
+block('b2').mode('custom')('in b2'); // won't be called
+block('b1').mode('custom')('in b1'); // will be called instead
+block('b1').content()(function() {
+  return apply('custom', { block: 'b2' });
+});
+```
+
+Also there is no more polymorphism in `apply()` and you should always explicitly pass a first argument, e.g. `'default'`.
+
+## `applyNext()` don't use guard-flags to prevent executing template in nested 
+
+Every template now applies to the each block of the same name in nested tree when called in `applyNext()`.
+
+E.g. for template:
+```js
+block('b1').content()(function() {
+  return {
+    elem: 'inner',
+    content: applyNext()
+  };
+});
+```
+
+And json:
+```js
+{ block: 'b1', content: { block: 'b1' } }
+```
+
+Will result in:
+```js
+<div class="b1"><div class="b1__inner"><div class="b1"><div class="b1__inner"></div></div></div></div>
+```
+
+Instead of:
+```js
+<div class="b1"><div class="b1__inner"><div class="b1"></div></div></div>
+```
+
+## Static objects shortcuts in mix, content, etc.
+
+Because new templates were not compiled variables will share references to the same objects and that can look like a memory leak.
+
+Just switch to function generator if you're not sure how somebody will redefine it.
+
+For bemjson:
+```js
+([
+    { block: 'b1', mods: { a: true } },
+    { block: 'b1' },
+    { block: 'b1' }
+]);
+```
+
+And templates:
+```js
+// Don't do that!
+block('b1')(
+  mix()([]), // Use function generator instead: `function() { return []; }`.
+  mix()(function () {
+    var res = applyNext();
+    res.push({block: 'b2'});
+    return res;
+  }),
+
+  attrs()([]), // Use function generator instead: `function() { return {}; }`.
+  mod('a', true).attrs()(function () {
+    var res = applyNext();
+    res.withMod = 'a';
+    return res;
+  })
+);
+```
+
+You'll see unnecessary attribute `withMod` and more duplicates in mixes for each next block:
+```js
+<div class="b1 b1_a b2" withMod="a"></div>
+<div class="b1 b2 b2" withMod="a"></div>
+<div class="b1 b2 b2 b2" withMod="a"></div>
+```
+
+## `once()` helper to apply template just once
+
+Literally, it guards template block from being applied several times.
+
+**NB:** It behaves like an old `applyNext()`.
+
+Code like:
+```js
+block('b1').def()(function() {
+  return applyNext();
+});
+```
+
+now should be rewritten to:
+```js
+block('b1').match(function() { return !this._guard; }).def()(function() {
+  return applyNext({_guard: true});
+});
+```
+
+Or with `once()`:
+```js
+block('b1').once().def()(function() {
+  return applyNext();
+});
+```
+
+## `wrap()` helper for wrapping
+
+Literally, it sets guard-flag into `this.ctx`, and applying context.
+Sugar for `def()` and `applyCtx()`.
+
+Code like:
+```js
+block('b1').def()(function() {
+  return applyCtx({ block: 'wrapper', content: this.ctx });
+});
+```
+
+should now be rewritten to:
+```js
+block('b1').match(function() { return !this.ctx._guard; }).def()(function() {
+    this.ctx._guard = true;
+    return applyCtx({ block: 'wrapper', content: this.ctx });
+});
+```
+
+Or with `wrap()` helper:
+```js
+block('b1').wrap()(function() {
+    return { block: 'wrapper', content: this.ctx };
+});
+```
+
+## `replace()` helper for replacing
+
+```js
+block('b1').def()(function() {
+  return applyCtx({ block: 'replacer' });
+});
+```
+
+```js
+block('b1').replace()(function() {
+  return { block: 'replacer' };
+});
+```
