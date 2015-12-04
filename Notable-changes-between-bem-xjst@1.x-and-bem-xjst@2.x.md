@@ -110,9 +110,6 @@ oninit(function(exports) {
 
 Blocks with overridden `def()` mode, will be flushed in a single chunk (including their contents), unless `.def().xjstOptions({ flush: true })` is used as a predicate.
 
-Guess we should add something like this:
-
----
 
 ## `elemMatch()` and `this.elem` changes
 
