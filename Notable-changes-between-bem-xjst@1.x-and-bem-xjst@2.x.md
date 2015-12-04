@@ -113,7 +113,9 @@ Blocks with overridden `def()` mode, will be flushed in a single chunk (includin
 
 ## `elemMatch()` and `this.elem` changes
 
-There is no sense in `elemMatch()` since you can't test `this.elem` now. (More info?)
+Atm `elemMatch()` can be used after `.elem()` only since you can't test `this.elem` outside of `.elem()`.
+
+`.elemMatch(F)` later will be a synonym to `.elem('*').match(F)` or a similar thing. See also [#135](https://github.com/bem/bem-xjst/issues/135).
 
 ## `apply()` behaves slightly different
 
