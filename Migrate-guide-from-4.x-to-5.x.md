@@ -1,2 +1,2 @@
 
-`elemMatch` are depricated. Please use `.elem('*').match(function() { ... })`.
+`elemMatch` are deprecated. Please use `.elem('*').match(function() { ... })`.
