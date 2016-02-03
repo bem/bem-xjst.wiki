@@ -7,6 +7,7 @@
 * [block+elemMods in BEMJSON](#blockelemmods-in-bemjson)
 * [mods+elem in BEMJSON](#modselem-in-bemjson)
 * [Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#empty-strings-as-elemname-modname-elemmodname-in-bemjson-will-be-ignored)
+* [Compiler wrap method was dropped](#compiler-wrap-method-was-dropped)
 
 
 ## `elemMatch` are deprecated
@@ -76,3 +77,7 @@ BEM-XJST now should not treat mods as elemMods if block exist. Attention: this b
 { block: 'b2', elem: '' }  // '<div class="b2"></div>'
 { block: 'a', mods: { '': 'b' } } // '<div class="a"></div>'
 { block: 'a', elem: 'b', elemMods: { '': 'c' } } // '<div class="a__b"></div>'
+
+## Compiler wrap method was dropped
+
+It should be responsibility of bundler. ENB etc.
