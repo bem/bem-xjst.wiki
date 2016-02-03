@@ -60,3 +60,10 @@ BEM-XJST now should not treat mods as elemMods if block exist. Attention: this b
 // Result with v5.0.0
 '<div class="b"><div class="b1__e1"></div></div>'
 ```
+
+### Empty strings as elemName, modName, elemModName in BEMJSON will be ignored
+
+```
+{ block: 'b2', elem: '' }  // '<div class="b2"></div>'
+{ block: 'a', mods: { '': 'b' } } // '<div class="a"></div>'
+{ block: 'a', elem: 'b', elemMods: { '': 'c' } } // '<div class="a__b"></div>'
