@@ -99,8 +99,8 @@ Breaking changes: `a: false` will not render in HTML at all.
     }
 }
 // v4.x
-'<input aria-disabled="true" />'
+'<input aria-checked="false" aria-disabled="true" />'
 
 // v5.x:
-'<input aria-disabled />'
+'<input aria-disabled/>'
 ```
