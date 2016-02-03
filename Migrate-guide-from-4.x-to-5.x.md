@@ -2,11 +2,11 @@
 
 Contents:
 
-[`elemMatch` are deprecated](#blah)
-[BEM-XJST API changed](#blah)
-[block+elemMods in BEMJSON](#blah)
-[mods+elem in BEMJSON](#blah)
-[Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#blah)
+* [`elemMatch` are deprecated](#elemmatch-are-deprecated)
+* [BEM-XJST API changed](#bem-xjst-api-changed)
+* [block+elemMods in BEMJSON](#blockelemmods-in-bemjson)
+* [mods+elem in BEMJSON](#modselem-in-bemjson)
+* [Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#empty-strings-as-elemname-modname-elemmodname-in-bemjson-will-be-ignored)
 
 
 ### `elemMatch` are deprecated
