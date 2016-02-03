@@ -39,3 +39,24 @@ should not treat as mods if block exist.
 // Result with v5.0.0
 '<div class="b1"></div>'
 ```
+
+### mods+elem in BEMJSON
+
+BEM-XJST now should not treat mods as elemMods if block exist. Attention: this bug exists in 4.x only if elem placed into block.
+```js
+// BEMJSON
+{
+  block: 'b',
+  content: {
+    block: 'b',
+    elem: 'e',
+    mods: { m: 'v' } // will be ignored because of elem
+  }
+}
+
+// Result with v4.x
+'<div class="b"><div class="b__e b__e_m_v"></div></div>'
+
+// Result with v5.0.0
+'<div class="b"><div class="b1__e1"></div></div>'
+```
