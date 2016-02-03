@@ -1,11 +1,20 @@
 [5.0.0 release notes](https://github.com/bem/bem-xjst/releases/tag/v5.0.0)
 
+Contents:
+
+[`elemMatch` are deprecated](#blah)
+[BEM-XJST API changed](#blah)
+[block+elemMods in BEMJSON](#blah)
+[mods+elem in BEMJSON](#blah)
+[Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#blah)
+
 
 ### `elemMatch` are deprecated
+
 Please use `.elem('*').match(function() { ... })`.
 
 
-### More than just bemhtml rendering
+### BEM-XJST API changed
 
 **BEM-XJST breaking changes**: BEM-XJST now supports two template engines — BEMHTML for getting HTML output and BEMTREE for getting BEMJSON.
 Usage example:
