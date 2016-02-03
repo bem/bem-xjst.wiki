@@ -8,6 +8,7 @@
 * [mods+elem in BEMJSON](#modselem-in-bemjson)
 * [Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#empty-strings-as-elemname-modname-elemmodname-in-bemjson-will-be-ignored)
 * [Compiler wrap method was dropped](#compiler-wrap-method-was-dropped)
+* [Attr values render](#attr-values-render)
 
 
 ## `elemMatch` are deprecated
@@ -82,3 +83,24 @@ BEM-XJST now should not treat mods as elemMods if block exist. Attention: this b
 ## Compiler wrap method was dropped
 
 It should be responsibility of bundler. ENB etc.
+
+
+## Attr values render
+
+Breaking changes: `a: false` will not render in HTML at all.
+
+```js
+// BEMJSON
+{
+    tag: 'input',
+    attrs: {
+        'aria-checked': false, // will not render too, for Render use String lineral
+        'aria-disabled': true,  // will render as attr without value: disabled 
+    }
+}
+// v4.x
+'<input aria-disabled="true" />'
+
+// v5.x:
+'<input aria-disabled />'
+```
