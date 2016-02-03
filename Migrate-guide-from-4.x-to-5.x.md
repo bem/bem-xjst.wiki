@@ -23,3 +23,19 @@ var bemhtml = bemxjst.bemhtml;
 var templates = bemhtml.compile(...);
 var HTML = templates.apply(/* BEMJSON */);
 ```
+
+### block+elemMods in BEMJSON
+
+should not treat as mods if block exist.
+```js
+{
+  block: 'b1',
+  elemMods: { m1: 'v1' }
+}
+
+// Result with v4.x
+'<div class="b1 b1_m1_v1"></div>'
+
+// Result with v5.0.0
+'<div class="b1"></div>'
+```
