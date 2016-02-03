@@ -1,6 +1,6 @@
 [5.0.0 release notes](https://github.com/bem/bem-xjst/releases/tag/v5.0.0)
 
-Contents:
+### Contents:
 
 * [`elemMatch` are deprecated](#elemmatch-are-deprecated)
 * [BEM-XJST API changed](#bem-xjst-api-changed)
@@ -9,12 +9,12 @@ Contents:
 * [Empty strings as elemName, modName, elemModName in BEMJSON will be ignored](#empty-strings-as-elemname-modname-elemmodname-in-bemjson-will-be-ignored)
 
 
-### `elemMatch` are deprecated
+## `elemMatch` are deprecated
 
 Please use `.elem('*').match(function() { ... })`.
 
 
-### BEM-XJST API changed
+## BEM-XJST API changed
 
 **BEM-XJST breaking changes**: BEM-XJST now supports two template engines — BEMHTML for getting HTML output and BEMTREE for getting BEMJSON.
 Usage example:
@@ -33,7 +33,7 @@ var templates = bemhtml.compile(...);
 var HTML = templates.apply(/* BEMJSON */);
 ```
 
-### block+elemMods in BEMJSON
+## block+elemMods in BEMJSON
 
 should not treat as mods if block exist.
 ```js
@@ -49,7 +49,7 @@ should not treat as mods if block exist.
 '<div class="b1"></div>'
 ```
 
-### mods+elem in BEMJSON
+## mods+elem in BEMJSON
 
 BEM-XJST now should not treat mods as elemMods if block exist. Attention: this bug exists in 4.x only if elem placed into block.
 ```js
@@ -70,7 +70,7 @@ BEM-XJST now should not treat mods as elemMods if block exist. Attention: this b
 '<div class="b"><div class="b1__e1"></div></div>'
 ```
 
-### Empty strings as elemName, modName, elemModName in BEMJSON will be ignored
+## Empty strings as elemName, modName, elemModName in BEMJSON will be ignored
 
 ```
 { block: 'b2', elem: '' }  // '<div class="b2"></div>'
