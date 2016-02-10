@@ -6,7 +6,7 @@ BEM-XJST — шаблонизатор для тех, кто ведет веб-р
 1. BEMHTML — для преобразования BEMJSON в HTML
 1. BEMTREE для BEMJSON to BEMJSON.
 
-В основе BEM-XJST лежат декларативные принципы из XSLT (eXtensible Stylesheet Language Transformations). По аналогии было придумано название XJST — eXtensible JavaScript Transformations.
+В основе шаблонизатора лежат декларативные принципы из XSLT (eXtensible Stylesheet Language Transformations). По аналогии было придумано название XJST — eXtensible JavaScript Transformations.
 
 Для работы с шаблонизатором вам стоит изучить: 
 
