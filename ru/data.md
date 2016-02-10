@@ -72,3 +72,8 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
   ]
 }
 ```
+
+
+***
+
+Читать далее: [шаблоны](https://github.com/bem/bem-xjst/wiki/templates)
