@@ -7,11 +7,14 @@
 ## Простой пример
 
 ```js
+// начиная с v5.0.0 bemxjst содержит два геттера для движков: bemhtml и bemtree
 var bemxjst = require('bem-xjst');
-// BEMHTML движок
+// выбираем BEMHTML движок
 var bemhtml = bemxjst.bemhtml;
 
-// Компиляция шаблонов
+// Добавляем шаблоны. В результате в templates у нас будет объект с методами:
+// compile() — добавить еще шаблонов 
+// apply() — шаблонизация входных данных
 var templates = bemhtml.compile(function() {
     block('text')(
         tag()('span'),
@@ -21,7 +24,7 @@ var templates = bemhtml.compile(function() {
     );
 });
 
-// Применение шаблонов
+// Применяем шаблоны
 console.log(templates.apply({
     block: 'text',
     content: 'op'
