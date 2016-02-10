@@ -61,3 +61,7 @@ templates.compile(function() {
 console.log(templates.apply({ block: 'b', elem: 'e', elemMods: { m: 'v' } }));
 // Result: <div class="b__e_m_v">Hello, bemhtml! ^__^</div>
 ```
+
+***
+
+Читать далее: [API](https://github.com/bem/bem-xjst/wiki/api)
