@@ -99,6 +99,40 @@ block('b').content()('test'); // Правильно.
 ```
 
 ## Пользовательские моды
+Вы можете определить свою моду и использовать её в теле шаблона.
+```js
+// BEMJSON:
+{ block: 'control', name: 'username', value: 'miripiruni' }
+// Шаблон:
+block('control')(
+    mode('id')(function() {
+        return this.generateId();
+    }),
+    content()(function() {
+        return [
+            {
+                elem: 'label',
+                attrs: { for: apply('id') }
+            },
+            {
+                elem: 'input',
+                attrs: {
+                    name: this.ctx.name,
+                    value: this.ctx.value,
+                    id: apply('id'),
+                }
+            }
+        ];
+    }),
+    elem('input').tag()('input'),
+    elem('label').tag()('label')
+);
+// Результат шаблонизации:
+<div class="control">
+    <label class="control__label" for="uniq145505963029175"></label>
+    <input class="control__input" name="username" value="miripiruni" id="uniq145505963029175" />
+</div>
+```
 ## Что доступно в теле шаблона
 
 ### Хелперы
