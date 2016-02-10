@@ -113,7 +113,7 @@ block('b1').tag()(function() { return applyNext(); }) // span
  * @param {Object} [newctx] объект, ключи которого становятся полями контекста при выполнении шаблона
  * @returns {String} Результат шаблонизации — строка.
  */
-applyNext({newctx})
+applyNext(newctx)
 ```
 
 
