@@ -20,7 +20,6 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
 
 Пример 1: control__input_type_search
 ```js
-// То же самое в BEMJSON:
 {
   block: 'control',
   elem: 'input',
