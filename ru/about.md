@@ -6,6 +6,7 @@ BEM-XJST — шаблонизатор для тех, кто ведет веб-р
 В основе BEM-XJST лежат декларативные принципы из XSLT (eXtensible Stylesheet Language Transformations). По аналогии было придумано название XJST — eXtensible JavaScript Transformations.
 
 Для работы с шаблонизатором вам стоит изучить: 
+
 1. формат входных данных,
 1. runtime шаблонизатора,
 1. написание шаблонов.
