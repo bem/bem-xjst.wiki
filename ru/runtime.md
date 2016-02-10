@@ -48,14 +48,14 @@ local()({ x: 1, 'a.b.c': 2 })(function() {
 Синтаксис:
 
 ```js
-apply({assignObj})
+/**
+ * @params {String} modename название моды
+ * @params {Object} [assignObj] объект, ключи которого становятся полями контекста при входе в блок `applyNext`
+ */
+apply(modename, assignObj)
 ```
 
-Где `{assignObj}` — объект, ключи которого становятся полями контекста при входе в блок `applyNext`. Объект может отсутствовать.
-
-Первым аргументом может быть передана строка, которая интерпретируется как название моды.
-
-Например, выражение `apply('content')` эквивалентно выражению `apply({ _mode : 'content' })`.
+Начиная с версии 4.x apply больше не полиморфный — вам следуюет явно указывать имя моды первым аргументом (например 'default').
 
 При вычислении выражения `apply` выполняются следующие шаги:
 
@@ -63,19 +63,14 @@ apply({assignObj})
 2. Вызов процедуры выбора и выполнения шаблона в контексте, полученном в результате шага 1.
 3. Восстановление исходных значений полей контекста.
 
-Конструкция `apply({assignObj})` представляет собой сокращенную запись выражения `local({assignObj})(apply())`.
-
-Since a notable performance jump apply() can't call custom modes in other blocks.
-
+С версии 4.x по соображениям производительности `apply` не будет вызывать кастомные моды для других блоков. Пример:
 ```js
-block('b2').mode('custom')('in b2'); // won't be called
-block('b1').mode('custom')('in b1'); // will be called instead
+block('b2').mode('custom')('in b2'); // не будет вызван
+block('b1').mode('custom')('in b1'); // будет вызван вместо первого
 block('b1').content()(function() {
   return apply('custom', { block: 'b2' });
 });
 ```
-
-Also there is no more polymorphism in apply() and you should always explicitly pass a first argument, e.g. 'default'.
 
 
 ## applyNext
