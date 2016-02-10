@@ -1,9 +1,9 @@
 # Документация
 
-1. [О BEM-XJST](wiki/about)
-1. [Быстрый старт](wiki/quick-start)
-1. [API](/wiki/api)
-1. [Шаблоны](/wiki/templates)
-1. [Runtime](/wiki/runtime)
-1. [Входные данные](/wiki/data)
-1. [Примеры](/wiki/examples)
+1. [О BEM-XJST](https://github.com/bem/bem-xjst/wiki/about)
+1. [Быстрый старт](https://github.com/bem/bem-xjst/wiki/quick-start)
+1. [API](https://github.com/bem/bem-xjst/wiki/api)
+1. [Шаблоны](https://github.com/bem/bem-xjst/wiki/templates)
+1. [Runtime](https://github.com/bem/bem-xjst/wiki/runtime)
+1. [Входные данные](https://github.com/bem/bem-xjst/wiki/data)
+1. [Примеры](https://github.com/bem/bem-xjst/wiki/examples)
