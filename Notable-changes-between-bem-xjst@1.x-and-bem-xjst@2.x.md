@@ -110,7 +110,27 @@ oninit(function(exports) {
 
 Blocks with overridden `def()` mode, will be flushed in a single chunk (including their contents), unless `.def().xjstOptions({ flush: true })` is used as a predicate.
 
+Еxample of element that forces flushing to stream:
+```js
+oninit(function(exports, shared) {
+  var proto = shared.BEMContext.prototype;
 
+  proto.flush = function(){
+    return _buf.splice(0).join('');
+  };
+  
+  var _buf = [];
+  
+  proto._flush = function(chunk){
+    _buf.push(chunk);
+    return '';
+  };
+});
+// and
+block('page').elem('flusher').def()(function(){ return this.flush(); });
+```
+
+See: https://github.com/bem/bem-xjst/blob/678e33e19d2dc4289aee4f65ef80eeb393f7b4d9/test/runtime-test.js#L396-L434
 ## `elemMatch()` and `this.elem` changes
 
 Atm `elemMatch()` can be used after `.elem()` only since you can't test `this.elem` outside of `.elem()`.
