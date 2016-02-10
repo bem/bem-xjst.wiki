@@ -105,21 +105,21 @@ block('b').content()('test'); // Правильно.
 { block: 'control', name: 'username', value: 'miripiruni' }
 // Шаблон:
 block('control')(
-    mode('id')(function() {
+    mode('id')(function() { // Кастомная мода с именем id
         return this.generateId();
     }),
     content()(function() {
         return [
             {
                 elem: 'label',
-                attrs: { for: apply('id') }
+                attrs: { for: apply('id') } // Вызов кастомной моды
             },
             {
                 elem: 'input',
                 attrs: {
                     name: this.ctx.name,
                     value: this.ctx.value,
-                    id: apply('id'),
+                    id: apply('id'),  // Вызов кастомной моды
                 }
             }
         ];
