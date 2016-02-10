@@ -6,7 +6,7 @@
   - [local](#local): для временного изменения контекста и операций над ним
   - [apply](#apply): вызвать шаблон по определенной моде
   - [applyNext](#applynext): отшаблонизировать так, как если бы текущего шаблона не было
-  - [applyCtx](#applyctx): отшаблонизировать произвольные входные данные
+  - [applyCtx](#applyctx): пробросить что-нибудь в контекст всех произвольные входных входных данных
 
 ## Как работает runtime шаблонизатора
 
@@ -160,27 +160,35 @@ block('b1').match(function() { return !this.ctx[_randomflag]; })(
 Синтаксис:
 
 ```js
-applyCtx({assignObj}, newctx)
+applyCtx(bemjson, newctx)
 ```
 
-Принимаемые аргументы:
+```js
+block('b1').content()(function() {
+    return applyCtx({
+        block: 'b2',
+        content: [
+            { block: 'b3' },
+            { block: 'b2', elem: 'e' }
+        ]
+    },
+    { wtf: 'ohai' });
+});
+block('b3').content()(function() { return this.wtf; })
+block('b2').elem('e').content()(function() { return this.wtf; })
+// BEMJSON:
+{ block: 'b1' }
+```
+Результат шаблонизации:
+```html
+<div class="b1">
+    <div class="b2">
+        <div class="b3">ohai</div>
+        <div class="b2__e">ohai</div>
+    </div>
+</div>
+```
 
-* [`{Object}` `assignObj`] – объект, ключи которого становятся полями контекста при входе в `applyCtx`.
-* `{Object}` `newctx` – объект, с новым входным фрагментом БЭМ-дерева. Может содержать ссылки на исходный `this.ctx`. Обязательный аргумент.
-
-При вызове `applyCtx` выполняются следующие шаги:
-
-  1. Выставление [пустой моды](https://ru.bem.info/technology/bemhtml/current/reference/#empty_moda) в качестве текущей.
-  2. Вызов процедуры выбора и выполнения шаблона `apply()`.
-  3. Возвращение значения, полученного в результате выполнения шаблона.
-
-Выражение `applyCtx(newctx)` представляет собой сокращенную запись для выражения `applyNext(this, { _mode: '', ctx: newctx })`.
-
-***
-**NB** При использовании объекта `this.ctx` в качестве аргумента для applyCtx() нужно:
-
-* добавить в контекст флаг, позволяющий избежать бесконечной рекурсии при вызове шаблона;
-* добавить в предикат шаблона проверку на наличие флага.
 
 ***
 
