@@ -160,6 +160,11 @@ block('b1').match(function() { return !this.ctx[_randomflag]; })(
 Синтаксис:
 
 ```js
+/**
+ * @param {BEMJSON} bemjson входные данные
+ * @param {Object} [newctx]
+ * @returns {String}
+ */
 applyCtx(bemjson, newctx)
 ```
 
