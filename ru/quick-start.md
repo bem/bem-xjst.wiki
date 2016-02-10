@@ -32,16 +32,15 @@ console.log(templates.apply({
 // Result: <span class="text">op-pa!</span>
 ```
 
-## Настройка шаблонизации
+## Настройки 
 
+БЭМ-нейминг:
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
-      // Добавление в контекст шаблонов пользовательских полей.
-      // Внимание: этот oninit сработает только при первом compile.
-      oninit(function(exports, shared) {
-          shared.BEMContext.prototype.hi = 'Hello';
-      });
+  block('b').elem('e').elemMod('m', 'v').content()(function() {
+    return 'Hello, templates! :-)';
+  });
 }, {
     // Настройка БЭМ-нейминга
     naming: {
@@ -50,19 +49,8 @@ var templates = bemxjst.bemhtml.compile(function() {
     }
 });
 
-// Расширение прототипа контекста пользовательским полем.
-templates.BEMContext.prototype.myField = 'BEMHTML';
-
-// Добавление шаблонов
-templates.compile(function() {
-  block('b').elem('e').elemMod('m', 'v').content()(function() {
-    return this.hi + ', ' + this.myField + '! ^__^';
-  });
-});
-
-// Применение шаблонов
 console.log(templates.apply({ block: 'b', elem: 'e', elemMods: { m: 'v' } }));
-// Result: <div class="b__e_m_v">Hello, bemhtml! ^__^</div>
+// Result: <div class="b__e_m_v">Hello, templates! :-)</div>
 ```
 
 ***
