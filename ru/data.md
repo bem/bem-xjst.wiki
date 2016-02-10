@@ -17,16 +17,19 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
 * tag {String} HTML-тег (пустая строка укажет шаблонизатору не выводить тег)
 
 ## Примеры
+
+Пример 1: control__input_type_search
 ```js
-// Пример 1: control__input_type_search
 // То же самое в BEMJSON:
 {
   block: 'control',
   elem: 'input',
   elemMods: { type: 'search' }
 }
+```
 
-// Пример: 2
+Пример 2: параграф с id и i-bem
+```js
 {
   block: 'para',
   tag: 'p',
@@ -36,8 +39,10 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
 }
 // В результате шаблонизации по умолчанию:
 <p class="para i-bem" data-bem='{"para":{}}' id="uniq">test</p>
+```
 
-// Пример: 3
+// Пример 3: простой текст на выходе
+```js
 { tag: '', content: 'stop' }
 // В результате шаблонизации по умолчанию выведет просто `stop`
 ```
