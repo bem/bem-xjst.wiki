@@ -14,7 +14,7 @@
 
 Блок `local` записывается в виде:
 
-```
+```js
 local(this)({hash})(function() {
     // code
 })
