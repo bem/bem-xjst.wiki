@@ -46,3 +46,29 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
 { tag: '', content: 'stop' }
 // В результате шаблонизации по умолчанию выведет просто `stop`
 ```
+
+Пример 4: дерево БЭМ-сущностей
+```js
+{
+  block: 'page',
+  content: [
+    {
+      block: 'header',
+      content: {
+        block: 'link',
+        content: 'Logo',
+        attrs: { href: '/' }
+       }
+    },
+    {
+      block: 'content',
+      mix: { block: 'page', elem: 'content' },
+      content: '...'
+    }
+    {
+      block: 'footer',
+      content: '© 2016'
+    }
+  ]
+}
+```
