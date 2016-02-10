@@ -168,6 +168,7 @@ block('b1').match(function() { return !this.ctx[_randomflag]; })(
 applyCtx(bemjson, newctx)
 ```
 
+Пример:
 ```js
 block('b1').content()(function() {
     return applyCtx({
