@@ -65,6 +65,18 @@ apply({assignObj})
 
 Конструкция `apply({assignObj})` представляет собой сокращенную запись выражения `local({assignObj})(apply())`.
 
+Since a notable performance jump apply() can't call custom modes in other blocks.
+
+```js
+block('b2').mode('custom')('in b2'); // won't be called
+block('b1').mode('custom')('in b1'); // will be called instead
+block('b1').content()(function() {
+  return apply('custom', { block: 'b2' });
+});
+```
+
+Also there is no more polymorphism in apply() and you should always explicitly pass a first argument, e.g. 'default'.
+
 
 ## applyNext
 
