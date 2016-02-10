@@ -9,9 +9,31 @@ BEMJSON — простой JS-объект, соблюдающий соглаш�
 * elem {String} имя элемента
 * elemMods {Object}  хеш модификаторов элемента (не будет учитываться если не указан элемент)
 * content {*} содержимое сущности
-* js {Boolean|Object}
+* js {Boolean|Object} js-параметры (если не falsy, то миксует i-bem и добавляет содержимое в js-параметры)
 * mix {Object|Array} сущности, которые нужно примиксовать к текущей 
 * attrs {Object} хеш аттрибутов
 * bem {Boolean} нужно ли рендерить HTML-класс с именем БЭМ-сущности
 * cls {String} HTML-класс
 * tag {String} HTML-тег
+
+## Пример
+```
+// Пример 1: control__input_type_search
+// То же самое в BEMJSON:
+{
+  block: 'control',
+  elem: 'input',
+  elemMods: { type: 'search' }
+}
+
+// Пример: 2
+{
+  block: 'para',
+  tag: 'p',
+  js: true,
+  content: 'test',
+  attrs: { id: 'uniq' }
+}
+// В результате шаблонизации по умолчанию:
+<p class="para i-bem" data-bem='{"para":{}}' id="uniq">test</p>
+```
