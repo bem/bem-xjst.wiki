@@ -243,6 +243,45 @@ block('a').content()(function() {
 
 ### Кастомные пользовательские поля
 
+Контекст доступный в теле шаблона может быть расширен пользователем.
+
+Либо функцией oninit, там же где вы пишете шаблоны:
+```js
+var bemxjst = require('bem-xjst');
+
+var templates = bemxjst.bemhtml.compile(function() {
+    // Внимание: oninit сработает только при первой компиляции шаблонов.
+    oninit(function(exports, shared) {
+        shared.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
+    });
+
+    block('b').content()(function() {
+        return this.hi('username');
+    });
+});
+
+// Применение шаблонов
+console.log(templates.apply({ block: 'b' }));
+// Result: <div class="b">Hello, username</div>
+```
+
+Либо расширением прототипа BEMContext
+```js
+var bemxjst = require('bem-xjst');
+var templates = bemxjst.bemhtml.compile('');
+// Расширение прототипа контекста пользовательским полем.
+templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
+// Добавление шаблонов
+templates.compile(function() {
+  block('b').content()(function() {
+    return this.hi('templates');
+  });
+});
+// Применение шаблонов
+console.log(templates.apply({ block: 'b' }));
+// Result: <div class="b">Hello, templates</div>
+```
+
 ### Методы для управления шаблонизацией
 
 В теле шаблонов доступны методы local(), apply(), applyNext() и applyCtx(). Подробнее о них читайте в следующей секции про runtime.
