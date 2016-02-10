@@ -64,4 +64,4 @@ match(подпредикат1)(
 ***
 
 
-Читать далее [runtime](https://github.com/bem/bem-xjst/wiki/runtime)
+Читать далее: [runtime](https://github.com/bem/bem-xjst/wiki/runtime)
