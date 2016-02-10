@@ -162,3 +162,5 @@ applyCtx({assignObj}, newctx)
 * добавить в предикат шаблона проверку на наличие флага.
 
 ***
+
+Читать далее: [примеры](https://github.com/bem/bem-xjst/wiki/examples)
