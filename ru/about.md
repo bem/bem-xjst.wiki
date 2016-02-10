@@ -1,7 +1,7 @@
 # О BEM-XJST
 
 ## Что такое BEM-XJST?
-BEM-XJST — шаблонизатор (шаблонный движок) для тех, кто ведет веб-разработку в рамках БЭМ-методологии. Начиная с версии 5.0.0 шаблонизатор содержит два движка: BEMHTML — для преобразования BEMJSON to HTML и BEMTREE для BEMJSON to BEMJSON.
+BEM-XJST — шаблонизатор для тех, кто ведет веб-разработку в рамках БЭМ-методологии. Начиная с версии 5.0.0 шаблонизатор содержит два движка: BEMHTML — для преобразования BEMJSON to HTML и BEMTREE для BEMJSON to BEMJSON.
 
 В основе BEM-XJST лежат декларативные принципы из XSLT (eXtensible Stylesheet Language Transformations). По аналогии было придумано название XJST — eXtensible JavaScript Transformations.
 
