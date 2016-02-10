@@ -1,4 +1,4 @@
-# TOC
+# Документация
 
 1. [О BEM-XJST](/wiki/about)
 1. [Быстрый старт](/wiki/quick-start)
