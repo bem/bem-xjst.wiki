@@ -12,9 +12,7 @@ var bemxjst = require('bem-xjst');
 // выбираем BEMHTML движок
 var bemhtml = bemxjst.bemhtml;
 
-// Добавляем шаблоны. В результате в templates у нас будет объект с методами:
-// compile() — добавить еще шаблонов 
-// apply() — шаблонизация входных данных
+// Добавляем шаблоны с помощью метода compile
 var templates = bemhtml.compile(function() {
     block('text')(
         tag()('span'),
@@ -23,6 +21,10 @@ var templates = bemhtml.compile(function() {
         })
     );
 });
+
+// В результате в templates будет объект с методами:
+// compile(templates) — добавить еще шаблонов 
+// apply(BEMJSON) — шаблонизация входных данных
 
 // Применяем шаблоны
 console.log(templates.apply({
