@@ -87,7 +87,7 @@ It should be responsibility of bundler. ENB etc.
 
 ## Attr values render
 
-Breaking changes: `a: false` will not render in HTML at all.
+Breaking changes: `false` attrs will not render in HTML at all.
 
 ```js
 // BEMJSON
