@@ -99,11 +99,14 @@ applyNext(newctx)
 
 Конструкция `applyNext` позволяет применить к узлу входного дерева шаблоны с подходящими предикатами и меньшим приоритетом, чем у текущиго.
 
-Например, если у шаблона блока существует базовая реализация, при вызове `applyNext` будет возвращен результат ее применения:
+Пример:
 
 ```js
-block('b1').tag()('span')
-block('b1').tag()(function() { return applyNext(); }) // span
+block('link').tag()('a');
+block('link').tag()(function() {
+   var res = applyNext(); // 'a'
+   return res || 'span';
+});
 ```
 
 
