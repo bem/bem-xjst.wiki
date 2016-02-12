@@ -105,7 +105,7 @@ applyNext(newctx)
 block('link').tag()('a');
 block('link').tag()(function() {
    var res = applyNext(); // 'a'
-   return res || 'span';
+   return res;
 });
 ```
 
