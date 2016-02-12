@@ -49,26 +49,6 @@ block('b2').content()('yes');
 
 ## Инструкции управления
 
-### local
-Конструкция `local` используется для временного изменения контекста и переменных, а также для последующих
-операций с ними. По синтаксису блок кода `local` подобен блокам `while` и `for` в JavaScript.
-
-Пример:
-
-```js
-block('b1').elem('e').content()(function() {
-  var blockName = this.block;
-  var res = local({ block: 'new' })(function() {
-    return this.block + '__' + this.elem;
-  });
-  return [ blockName, res, this.block ].join(', ');
-});
-// BEMJSON: { block: 'b1', elem: 'e' }
-// Результат шаблонизации: '<div class="b1__e">b1, new__e, b1</div>'
-```
-
-По выходу из блока local все переменные, значения которых изменялись, приобретают те значения, которые в них хранились на момент входа в `local`.
-
 ### apply
 
 Сигнатура:
@@ -167,6 +147,26 @@ block('b2').elem('e').content()(function() { return this.wtf; })
     </div>
 </div>
 ```
+### local
+Конструкция `local` используется для временного изменения контекста и переменных, а также для последующих
+операций с ними. По синтаксису блок кода `local` подобен блокам `while` и `for` в JavaScript.
+
+Пример:
+
+```js
+block('b1').elem('e').content()(function() {
+  var blockName = this.block;
+  var res = local({ block: 'new' })(function() {
+    return this.block + '__' + this.elem;
+  });
+  return [ blockName, res, this.block ].join(', ');
+});
+// BEMJSON: { block: 'b1', elem: 'e' }
+// Результат шаблонизации: '<div class="b1__e">b1, new__e, b1</div>'
+```
+
+По выходу из блока local все переменные, значения которых изменялись, приобретают те значения, которые в них хранились на момент входа в `local`.
+
 
 
 ***
