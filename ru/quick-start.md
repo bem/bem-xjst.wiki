@@ -23,8 +23,8 @@ var templates = bemhtml.compile(function() {
 });
 
 // В результате в templates будет объект с методами:
-// compile(templates) — добавить еще шаблонов 
-// apply(BEMJSON) — шаблонизация входных данных
+// compile() — добавить еще шаблонов 
+// apply() — шаблонизация входных данных
 
 // Применяем шаблоны
 console.log(templates.apply({
