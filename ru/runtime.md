@@ -104,7 +104,8 @@ applyNext(newctx)
 ```js
 block('link').tag()('a');
 block('link').tag()(function() {
-   var res = applyNext(); // 'a'
+   var res = applyNext();
+   // res === 'a'
    return res;
 });
 ```
