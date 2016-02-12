@@ -76,7 +76,7 @@ block('b1').elem('e').content()(function() {
 /**
  * @params {String} modename название моды
  * @params {Object} [assignObj] объект, поля которого будут доступны в this в теле шаблона
- * @returns {*}
+ * @returns {*} Возвращает результат работы моды
  */
 apply(modename, assignObj)
 ```
