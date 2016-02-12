@@ -162,12 +162,16 @@ local(obj)(function() {
 block('b1').elem('e').content()(function() {
   var blockName = this.block;
   var res = local({ block: 'new' })(function() {
-    return this.block + '__' + this.elem;
+    return [
+        this.block, // 'new'
+        '__',
+        this.elem // 'e'
+    ].join('')
   });
-  return [ blockName, res, this.block ].join(', ');
+  return [ blockName, res ].join(', ');
 });
 // BEMJSON: { block: 'b1', elem: 'e' }
-// Результат шаблонизации: '<div class="b1__e">b1, new__e, b1</div>'
+// Результат шаблонизации: '<div class="b1__e">b1, new__e</div>'
 ```
 
 По выходу из блока local все переменные, значения которых изменялись, приобретают те значения, которые в них хранились на момент входа в `local`.
