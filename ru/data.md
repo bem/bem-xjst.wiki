@@ -64,7 +64,7 @@
     {
       block: 'content',
       mix: { block: 'page', elem: 'content' },
-      content: '...'
+      content: '…'
     }
     {
       block: 'footer',
