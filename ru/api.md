@@ -49,13 +49,15 @@ var templates = bemxjst.bemhtml.compile(function() {
     block('b').tag()('a');
   });
 
-templates.apply({ block: 'b' }); // Return '<a class="b"></a>'
+templates.apply({ block: 'b' }); 
+// Результат: '<a class="b"></a>'
 
 templates.compile(function() {
   block('b').content()('Hi, folks!');
 });
 
-templates.apply({ block: 'b' }); // Return '<a class="b">Hi, folks!</a>'
+templates.apply({ block: 'b' }); 
+// Результат: '<a class="b">Hi, folks!</a>'
 ```
 
 
