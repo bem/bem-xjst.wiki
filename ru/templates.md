@@ -144,7 +144,7 @@ block('control')(
     <input class="control__input" name="username" value="miripiruni" id="uniq145505963029175" />
 </div>
 ```
-## Что доступно в теле шаблона
+## Что доступно в теле шаблона?
 
 В процессе обхода входных данных BEM-XJST строит контекст, который содержать:
 * нормализованные сведения о текущей БЭМ-сущности (поля this.block, this.elem, this.mods, this.elemMods…)
