@@ -78,7 +78,7 @@ var templates = bemxjst.bemhtml.compile(function() {
 });
 
 console.log(templates.apply({ block: 'b', elem: 'e', elemMods: { m: 'v' } }));
-// Result: <div class="b__e_m_v">Hello, templates! :-)</div>
+// Результат: '<div class="b__e_m_v">Hello, templates! :-)</div>'
 ```
 
 Добавление пользовательских функций через расширение прототипа BEMContext
@@ -95,7 +95,7 @@ templates.compile(function() {
 });
 // Применение шаблонов
 console.log(templates.apply({ block: 'b' }));
-// Result: <div class="b">Hello, templates</div>
+// Результат: '<div class="b">Hello, templates</div>'
 ```
 
 
