@@ -14,14 +14,14 @@
 var bemxjst = require('bem-xjst');
 var bemhtml = bemxjst.bemhtml;
 
-// Add templates
+// Добавляем шаблон
 var templates = bemhtml.compile(function() {
   block('b').content()('yay');
 });
 
-// Apply templates to BEMJSON and get result as HTML string
+// Применяем шаблоны к BEMJSON-у
 templates.apply({ block: 'b' });
-// Result: <div class="b">yay</div>
+// Получаем результат в виде строки: '<div class="b">yay</div>'
 ```
 
 Движок рендеринга BEMTREE:
@@ -29,14 +29,14 @@ templates.apply({ block: 'b' });
 var bemxjst = require('bem-xjst');
 var bemtree = bemxjst.bemtree;
 
-// Add templates
+// Добавляем шаблон
 var templates = bemtree.compile(function() {
   block('b').content()('yay');
 });
 
-// Apply templates to BEMJSON and get result as BEMTREE
+// Применяем шаблон к BEMJSON-у ч
 templates.apply({ block: 'b' });
-// Result: { block: 'b1', content: 'yay' }
+// Получаем результат в виде BEMTREE-объекта: { block: 'b1', content: 'yay' }
 ```
 
 
