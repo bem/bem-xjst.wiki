@@ -116,9 +116,7 @@ block('b').content()('test');
 { block: 'control', name: 'username', value: 'miripiruni' }
 // Шаблон:
 block('control')(
-    mode('id')(function() { // Кастомная мода с именем id
-        return this.generateId();
-    }),
+    mode('id')('username-control'), // Кастомная мода с именем id
     content()(function() {
         return [
             {
@@ -140,8 +138,8 @@ block('control')(
 );
 // Результат шаблонизации:
 <div class="control">
-    <label class="control__label" for="uniq145505963029175"></label>
-    <input class="control__input" name="username" value="miripiruni" id="uniq145505963029175" />
+    <label class="control__label" for="username-control"></label>
+    <input class="control__input" name="username" value="miripiruni" id="username-control" />
 </div>
 ```
 ## Что доступно в теле шаблона?
@@ -226,7 +224,7 @@ block('input')(
     return [
       {
         tag: 'label',
-        attrs: { 'for': this.generateId() },
+        attrs: { for: this.generateId() },
         content: this.ctx.label
       },
       {
