@@ -4,8 +4,40 @@ TBD
 
 Фактически всё хорошо написано в README.md.
 
-## Выбор движка
-## Компиляция и применение шаблонов
+## Выбор движка, компиляция и применение шаблонов
+
+### BEMHTML
+
+```js
+var bemxjst = require('bem-xjst');
+var bemhtml = bemxjst.bemhtml;
+
+// Add templates
+var templates = bemhtml.compile(function() {
+  block('b').content()('yay');
+});
+
+// Apply templates to BEMJSON and get result as HTML string
+templates.apply({ block: 'b' });
+// Result: <div class="b">yay</div>
+```
+
+### BEMTREE
+
+```js
+var bemxjst = require('bem-xjst');
+var bemtree = bemxjst.bemtree;
+
+// Add templates
+var templates = bemtree.compile(function() {
+  block('b').content()('yay');
+});
+
+// Apply templates to BEMJSON and get result as BEMTREE
+templates.apply({ block: 'b' });
+// Result: { block: 'b1', content: 'yay' }
+```
+
 ## Настройка разделителей БЭМ-сущностей
 
 ```js
@@ -45,8 +77,26 @@ console.log(templates.apply({ block: 'b' }));
 
 
 ## Создание бандла для интерпретации шаблонов
+
+
+
 ## Дозагрузка шаблонов
 
+Чтобы добавить шаблоны к экземпляру `templates` воспользуйтесь методом .compile().
+```js
+var bemxjst = require('bem-xjst');
+var templates = bemxjst.bemhtml.compile(function() {
+    block('b').tag()('a');
+  });
+
+templates.apply({ block: 'b' }); // Return '<a class="b"></a>'
+
+templates.compile(function() {
+  block('b').content()('Hi, folks!');
+});
+
+templates.apply({ block: 'b' }); // Return '<a class="b">Hi, folks!</a>'
+```
 
 ***
 
