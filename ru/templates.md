@@ -98,6 +98,34 @@ match(подпредикат1)(
 #### `wrap`
 Для оберток текущей сущности. Применяется для генерации экстра разметки.
 
+Пример:
+```js
+// BEMJSON
+{
+    block: 'quote',
+    tag: 'q',
+    content: {
+        block: 'quote',
+        tag: 'q',
+        content: 'Docendo discimus'
+    }
+}
+// Шаблон
+block('quote').wrap()(function() {
+    return {
+        block: 'quote-wrap',
+        content: this.ctx
+    };
+});
+// Результат шаблонизации:
+<div class="quote-wrap">
+    <q class="quote">
+        <div class="quote-wrap">
+            <q class="quote">Docendo discimus</q>
+        </div>
+    </q>
+</div>
+```
 
 ### Частые ошибки при использовании мод
 ```js
