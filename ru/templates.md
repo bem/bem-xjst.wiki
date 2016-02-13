@@ -118,13 +118,13 @@ block('quote').wrap()(function() {
     };
 });
 // Результат шаблонизации:
-<div class="quote-wrap">
-    <q class="quote">
-        <div class="quote-wrap">
-            <q class="quote">Docendo discimus</q>
-        </div>
-    </q>
-</div>
+// <div class="quote-wrap">
+//     <q class="quote">
+//         <div class="quote-wrap">
+//             <q class="quote">Docendo discimus</q>
+//         </div>
+//     </q>
+// </div>
 ```
 
 ### Частые ошибки при использовании мод
@@ -165,10 +165,10 @@ block('control')(
     elem('label').tag()('label')
 );
 // Результат шаблонизации:
-<div class="control">
-    <label class="control__label" for="username-control"></label>
-    <input class="control__input" name="username" value="miripiruni" id="username-control" />
-</div>
+// <div class="control">
+//     <label class="control__label" for="username-control"></label>
+//     <input class="control__input" name="username" value="miripiruni" id="username-control" />
+// </div>
 ```
 ## Что доступно в теле шаблона?
 
@@ -266,8 +266,8 @@ block('input')(
   })
 );
 // Результат:
-<label for="uniq14554008891071">Имя</label>
-<input id="uniq14554008891071" value="Иван" />
+// <label for="uniq14554008891071">Имя</label>
+// <input id="uniq14554008891071" value="Иван" />
 ```
 
 #### `this.extend()`
