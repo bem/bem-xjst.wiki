@@ -101,8 +101,12 @@ match(подпредикат1)(
 
 ### Частые ошибки при написании шаблонов
 ```js
-block('b').content('test'); // Неправильно. Будет брошена ошибка
-block('b').content()('test'); // Правильно.
+// Неправильно:
+block('b').content('test'); 
+// Будет брошена ошибка BEMHTML error: Predicate should not have arguments
+
+// Правильно:
+block('b').content()('test');
 ```
 
 ## Пользовательские моды
