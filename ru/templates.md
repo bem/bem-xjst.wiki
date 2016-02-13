@@ -215,6 +215,35 @@ block('control')(
 #### Генератор уникальных идентификаторов
 ##### `this.generateId()`
 
+Пример использования:
+```js
+// BEMJSON:
+{ block: 'input', label: 'Имя', value: 'Иван' }
+// Шаблон
+block('input')(
+  tag()(''),
+  content()(function() {
+    return [
+      {
+        tag: 'label',
+        attrs: { 'for': this.generateId() },
+        content: this.ctx.label
+      },
+      {
+        tag: 'input',
+        attrs: {
+          id: this.generateId(), 
+          value: this.ctx.value
+        }
+      }
+    ];
+  })
+);
+// Результат:
+<label for="uniq14554008891071">Имя</label>
+<input id="uniq14554008891071" value="Иван" />
+```
+
 #### `this.extend()`
 
 #### Другие хелперы
