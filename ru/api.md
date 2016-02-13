@@ -6,8 +6,7 @@ TBD
 
 ## Выбор движка, компиляция и применение шаблонов
 
-### BEMHTML
-
+Движок рендеринга BEMHTML:
 ```js
 var bemxjst = require('bem-xjst');
 var bemhtml = bemxjst.bemhtml;
@@ -22,8 +21,7 @@ templates.apply({ block: 'b' });
 // Result: <div class="b">yay</div>
 ```
 
-### BEMTREE
-
+Движок рендеринга BEMTREE:
 ```js
 var bemxjst = require('bem-xjst');
 var bemtree = bemxjst.bemtree;
