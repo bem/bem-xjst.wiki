@@ -333,7 +333,23 @@ block('a').content()(function() {
 
 ### Кастомные пользовательские поля
 
-Контекст доступный в теле шаблона может быть расширен пользователем.
+Контекст доступный в теле шаблона может быть расширен пользователем
+* локально объявив любой нестандарное поле в текущем узле в BEMJSON
+* глобально, расширив прототип BEMContext
+
+```js
+var bemxjst = require('bem-xjst');
+
+var templates = bemxjst.bemhtml.compile(function() {
+    block('b').content()(function() {
+        return this.ctx.specialField;
+    });
+});
+
+// Применение шаблонов
+console.log(templates.apply({ tag: false, specialField: 'test' }));
+// Результат: 'test'
+```
 
 Либо функцией oninit, там же где вы пишете шаблоны:
 ```js
@@ -352,7 +368,7 @@ var templates = bemxjst.bemhtml.compile(function() {
 
 // Применение шаблонов
 console.log(templates.apply({ block: 'b' }));
-// Result: <div class="b">Hello, username</div>
+// Результат: <div class="b">Hello, username</div>
 ```
 
 Либо расширением прототипа BEMContext
@@ -369,7 +385,7 @@ templates.compile(function() {
 });
 // Применение шаблонов
 console.log(templates.apply({ block: 'b' }));
-// Result: <div class="b">Hello, templates</div>
+// Результат: <div class="b">Hello, templates</div>
 ```
 
 ### Методы для управления шаблонизацией
