@@ -109,7 +109,7 @@ var bundle = bemxjst.bemhtml.generate(function() {
     // ...
   });
 
-  // В bundle будет строка, содержащая JS-код ядра BEMHTML и пользовательских шаблонов.
+// В bundle будет строка, содержащяя JS-код ядра BEMHTML и пользовательских шаблонов.
 ```
 
 ***
