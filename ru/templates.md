@@ -215,6 +215,29 @@ block('control')(
 
 ### Нормализованные сведения о текущей БЭМ-сущности
 
+### Текущий узел BEMJSON 
+В поле thix.ctx доступен текущий узел BEMJSON и его потомки без модификаций.
+
+```js
+block('b').content()(function() {
+    var ctx = this.ctx;
+    return [
+        ctx.specialField,
+        ctx.content[0].block,
+        ctx.content[1],
+    ].join(', ');
+});
+
+// Применение шаблонов
+console.log(templates.apply({
+    block: 'b1',
+    specialField: 'test',
+    content: [ {block: 'b2'}, 'the end' ]
+}));
+// Результат: 'test, b2, the end'
+```
+
+
 ### Хелперы
 #### Методы для экранирования
 * `this.xmlEscape(str)` Возвращает переданную строку с заэкранированными символами XML: `&`, `<`, `>`.
@@ -333,23 +356,7 @@ block('a').content()(function() {
 
 ### Кастомные пользовательские поля
 
-Контекст доступный в теле шаблона может быть расширен пользователем
-* локально объявив любой нестандарное поле в текущем узле в BEMJSON
-* глобально, расширив прототип BEMContext
-
-```js
-var bemxjst = require('bem-xjst');
-
-var templates = bemxjst.bemhtml.compile(function() {
-    block('b').content()(function() {
-        return this.ctx.specialField;
-    });
-});
-
-// Применение шаблонов
-console.log(templates.apply({ tag: false, specialField: 'test' }));
-// Результат: 'test'
-```
+Контекст доступный в теле шаблона может быть расширен пользователем.
 
 Либо функцией oninit, там же где вы пишете шаблоны:
 ```js
