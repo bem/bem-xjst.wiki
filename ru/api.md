@@ -34,7 +34,7 @@ var templates = bemtree.compile(function() {
   block('b').content()('yay');
 });
 
-// Применяем шаблон к BEMJSON-у ч
+// Применяем шаблон к BEMJSON-у
 templates.apply({ block: 'b' });
 // Получаем результат в виде BEMTREE-объекта: { block: 'b1', content: 'yay' }
 ```
