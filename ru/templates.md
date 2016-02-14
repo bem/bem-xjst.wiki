@@ -40,12 +40,9 @@
 block('page')
     .mod('theme', 'white')
     .elem('content')
-    .match(подпредикат_1)
-    .match(подпредикат_2)(тело_шаблона_1);
-
-block('footer')
-    .match(подпредикат_1)
-    .match(подпредикат_2)(тело_шаблона_2);
+    .match(function() {
+        return this.ctx.weather === 'hot';
+    })(тело_шаблона_1);
 ```
 
 Чтобы не повторять одинаковые предикаты, например, для блока `link`:
