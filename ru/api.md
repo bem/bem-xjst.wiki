@@ -81,6 +81,20 @@ console.log(templates.apply({ block: 'b', elem: 'e', elemMods: { m: 'v' } }));
 // Результат: '<div class="b__e_m_v">Hello, templates! :-)</div>'
 ```
 
+## Настройка имени класса для js данных
+
+```js
+var bemxjst = require('bem-xjst');
+var templates = bemxjst.bemhtml.compile(function() {}, {
+    naming: {
+        jsAttr: 'onclick'
+    }
+});
+
+console.log(templates.apply({ block: 'b', js: true }));
+// Результат: '<div class="b i-bem" onclick='{"b":{}}'></div>'
+```
+
 Добавление пользовательских функций через расширение прототипа BEMContext
 ```js
 var bemxjst = require('bem-xjst');
