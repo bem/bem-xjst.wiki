@@ -14,24 +14,21 @@ var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблоны с помощью метода compile
 var templates = bemhtml.compile(function() {
-    block('text')(
-        tag()('span'),
-        content()(function() {
-            return this.ctx.content + '-pa!';
-        })
-    );
+    block('text').tag()('span');
 });
+
+var bemjson = [
+    { block: 'text', content: 'Первый' },
+    { block: 'text', content: 'Второй' }
+];
 
 // В результате в templates будет объект с методами:
 // compile() — добавить еще шаблонов 
 // apply() — шаблонизация входных данных
 
 // Применяем шаблоны
-console.log(templates.apply({
-    block: 'text',
-    content: 'op'
-}));
-// Result: <span class="text">op-pa!</span>
+console.log(templates.apply(bemjson));
+// Результат шаблонизации: '<span class="text">Первый</span><span class="text">Второй</span>'
 ```
 ***
 
