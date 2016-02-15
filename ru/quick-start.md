@@ -8,7 +8,7 @@
 
 ```js
 var bemxjst = require('bem-xjst');
-// Начиная с v5.0.0 BEM-XJST содержит два геттера движков: bemhtml и bemtree.
+// Начиная с v5.0.0 BEM-XJST содержит движка bemhtml и bemtree.
 // Выбираем BEMHTML-движок:
 var bemhtml = bemxjst.bemhtml;
 
