@@ -9,7 +9,7 @@
 ```js
 var bemxjst = require('bem-xjst');
 // Начиная с v5.0.0 BEM-XJST содержит движка bemhtml и bemtree.
-// Выбираем BEMHTML-движок:
+// Выбираем движок BEMHTML:
 var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблоны с помощью метода compile
