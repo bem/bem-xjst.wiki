@@ -10,22 +10,25 @@
 
 ## Выбор движка, компиляция и применение шаблонов
 
-Движок рендеринга BEMHTML:
+### Движок рендеринга BEMHTML:
 ```js
 var bemxjst = require('bem-xjst');
 var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблон
 var templates = bemhtml.compile(function() {
-  block('b').content()('yay');
+  block('link').tag()('');
 });
 
-// Применяем шаблоны к BEMJSON-у
-templates.apply({ block: 'b' });
-// Получаем результат в виде строки: '<div class="b">yay</div>'
+// Добавляем данные:
+var bemjson = { block: 'b' };
+
+// Применяем шаблоны к BEMJSON-у:
+templates.apply(bemjson);
+// Получаем результат в виде строки: '<a class="link">yay</a>'
 ```
 
-Движок рендеринга BEMTREE:
+### Движок рендеринга BEMTREE:
 ```js
 var bemxjst = require('bem-xjst');
 var bemtree = bemxjst.bemtree;
@@ -35,9 +38,12 @@ var templates = bemtree.compile(function() {
   block('b').content()('yay');
 });
 
+// Добавляем данные:
+var bemjson = { block: 'b' };
+
 // Применяем шаблон к BEMJSON-у
-templates.apply({ block: 'b' });
-// Получаем результат в виде BEMTREE-объекта: { block: 'b1', content: 'yay' }
+templates.apply(bemjson);
+// Получаем результат в виде BEMTREE-объекта: { block: 'b', content: 'yay' }
 ```
 
 
