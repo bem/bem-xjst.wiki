@@ -12,7 +12,7 @@ BEM-XJST — шаблонизатор для тех, кто ведет веб-р
 
 1. [Формат входных данных — BEMJSON](#https://github.com/bem/bem-xjst/wiki/data)
 1. [Как писать шаблоны](#https://github.com/bem/bem-xjst/wiki/templates)
-1. [Процессы выбора и применения шаблонов](#)
+1. [Процессы выбора и применения шаблонов](#https://github.com/bem/bem-xjst/wiki/runtime)
 
 ## Что значит XJST?
 
