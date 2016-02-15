@@ -107,7 +107,7 @@ console.log(templates.apply({ block: 'b', js: true }));
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
-// Расширение прототипа контекста пользовательским полем.
+// Расширение прототипа контекста пользовательским полем
 templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
 // Добавление шаблонов
 templates.compile(function() {
@@ -131,7 +131,7 @@ var bundle = bemxjst.bemhtml.generate(function() {
     // ...
   });
 
-// В bundle будет строка, содержащяя JS-код ядра BEMHTML и пользовательских шаблонов.
+// В bundle будет строка, содержащяя JS-код ядра BEMHTML и пользовательских шаблонов
 ```
 
 ***
