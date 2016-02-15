@@ -35,7 +35,7 @@ var bemtree = bemxjst.bemtree;
 
 // Добавляем шаблон
 var templates = bemtree.compile(function() {
-  block('b').content()('yay');
+    block('b').content()('yay');
 });
 
 // Добавляем данные:
@@ -54,13 +54,13 @@ templates.apply(bemjson);
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
     block('b').tag()('a');
-  });
+});
 
 templates.apply({ block: 'b' }); 
 // Результат: '<a class="b"></a>'
 
 templates.compile(function() {
-  block('b').content()('Hi, folks!');
+    block('b').content()('Hi, folks!');
 });
 
 templates.apply({ block: 'b' }); 
@@ -73,9 +73,9 @@ templates.apply({ block: 'b' });
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
-  block('b').elem('e').elemMod('m', 'v').content()(function() {
-    return 'Hello, templates! :-)';
-  });
+    block('b').elem('e').elemMod('m', 'v').content()(function() {
+      return 'Hello, templates! :-)';
+    });
 }, {
     // Настройка БЭМ-нейминга
     naming: {
@@ -110,9 +110,9 @@ var templates = bemxjst.bemhtml.compile('');
 templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
 // Добавление шаблонов
 templates.compile(function() {
-  block('b').content()(function() {
-    return this.hi('templates');
-  });
+    block('b').content()(function() {
+      return this.hi('templates');
+    });
 });
 // Применение шаблонов
 console.log(templates.apply({ block: 'b' }));
