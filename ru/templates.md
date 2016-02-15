@@ -26,8 +26,8 @@
 
 Для каждого узла входного дерева, шаблонизатор проверяет условия, указанные в шаблонах. Эти условия называются предикатами. Условия могут быть простыми — проверка имени блока/элемента или более сложными и составными — проверка значений произвольных полей в текущем узле BEMJSON. Порядок проверки условий шаблонизатором не гарантируется.
 
-* `block({String} blockName)` поверка блока. В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B-%D1%81%D0%BE-%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D0%BE%D1%87%D0%BA%D0%BE%D0%B9).
-* `elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#%D0%A8%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B-%D1%81%D0%BE-%D0%B7%D0%B2%D1%91%D0%B7%D0%B4%D0%BE%D1%87%D0%BA%D0%BE%D0%B9).
+* `block({String} blockName)` поверка блока. В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+* `elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 * `mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
 * `elemMod({String} elemModName, {String|Boolean} elemModVal)` проверка значения модификатора элемента.
 * `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать булев тип.
