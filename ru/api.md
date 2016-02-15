@@ -102,7 +102,8 @@ console.log(templates.apply({ block: 'b', js: true }));
 // Результат: '<div class="b i-bem" onclick='{"b":{}}'></div>'
 ```
 
-Добавление пользовательских функций через расширение прототипа BEMContext
+### `BEMContext`
+
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
