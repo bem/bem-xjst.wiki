@@ -20,16 +20,18 @@
 
 ## Примеры BEMJSON
 
-Пример 1: control__input_type_search
+Пример 1: элемент с модификатором
 ```js
 {
   block: 'control',
   elem: 'input',
   elemMods: { type: 'search' }
 }
+// В результате шаблонизации BEMHTML:
+'<div class="control__input_type_search"></div>'
 ```
 
-Пример 2: параграф с id и i-bem
+### Пример 2: параграф с атрибутом `id` и включенной поддержкой `i-bem`
 ```js
 {
   block: 'para',
@@ -38,17 +40,19 @@
   content: 'test',
   attrs: { id: 'uniq' }
 }
-// В результате шаблонизации BEMHTML по умолчанию:
-<p class="para i-bem" data-bem='{"para":{}}' id="uniq">test</p>
+// В результате шаблонизации BEMHTML:
+'<p class="para i-bem" data-bem=\'{"para":{}}\' id="uniq">test</p>'
 ```
 
-Пример 3: простой текст на выходе
+### Пример 3: простой текст на выходе
 ```js
 { tag: '', content: 'start' }
-// Так как tag пустая строка, то в результате шаблонизации BEMHTML по умолчанию выведет строку `start`
+// В результате шаблонизации BEMHTML: 
+'start' 
+// Так как tag === '', то BEMHTML пропустить этап генерации HTML-тега.
 ```
 
-Пример 4: дерево БЭМ-сущностей
+### Пример 4: дерево БЭМ-сущностей
 ```js
 {
   block: 'page',
