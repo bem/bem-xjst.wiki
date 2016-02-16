@@ -87,14 +87,15 @@ html = templates.apply(bemjson);
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
-    block('control').elem('input').elemMod('visible', true).tag()('input');
-}, {
-    // Настройка БЭМ-нейминга
-    naming: {
-        elem: '__',
-        mod: '_'
-    }
-});
+        block('control').elem('input').elemMod('visible', true).tag()('input');
+    }, {
+        // Настройка БЭМ-нейминга
+        naming: {
+            elem: '__',
+            mod: '_'
+        }
+    });
+
 var bemjson = {
     block: 'control',
     elem: 'input',
