@@ -16,7 +16,7 @@
 * [bem](#bem)
 * [cls](#cls)
 * [tag](#tag)
-* [Пользовательские поля](#)
+* [Пользовательские поля](#%D0%9F%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D0%BE%D0%BB%D1%8F)
 
 
 ### block
@@ -180,59 +180,14 @@
 
 ### Пользовательские поля
 
-Вы можете добавлять любые другие поля с данными, чтобы потом обработать их теле шаблона по своему усмотрению.
-
-## Примеры BEMJSON
-
-Пример 1: элемент с модификатором
+Вы можете добавлять любые другие поля с данными, чтобы потом обработать их теле шаблона по своему усмотрению. Пример:
 ```js
 {
-  block: 'control',
-  mods: { type: 'nav', visible: true },
-  elem: 'input',
-  elemMods: { type: 'search' }
-}
-// В результате шаблонизации BEMHTML:
-'<div class="control control__input_type_search"></div>'
-```
-
-### Пример 2: Блок `map` с атрибутом `id` и включенной поддержкой `i-bem`
-```js
-{
-  block: 'map',
-  js: true,
-  attrs: { id: 'metro' }
-}
-// В результате шаблонизации BEMHTML:
-'<div class="map i-bem" data-bem='{"map":{}}' id="metro"></div>'
-```
-
-### Пример 4: дерево БЭМ-сущностей
-```js
-{
-  block: 'page',
-  content: [
-    {
-      block: 'header',
-      content: {
-        block: 'link',
-        content: 'Logo',
-        attrs: { href: '/' }
-       }
-    },
-    {
-      block: 'content',
-      mix: { block: 'page', elem: 'content' },
-      content: '…'
-    }
-    {
-      block: 'footer',
-      content: '© 2016'
-    }
-  ]
+    block: 'link'
+    url: '/',
+    target: '_blank'
 }
 ```
-
 
 ***
 
