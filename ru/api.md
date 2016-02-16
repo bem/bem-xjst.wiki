@@ -16,15 +16,15 @@ var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблон
 var templates = bemhtml.compile(function() {
-    block('link').tag()('');
+    block('quote').tag()('q');
 });
 
 // Добавляем данные:
-var bemjson = { block: 'b' };
+var bemjson = { block: 'quote', content: 'Пришел, увидел, отшаблонизировал.' };
 
 // Применяем шаблоны к BEMJSON-у:
 templates.apply(bemjson);
-// Получаем результат в виде строки: '<a class="link">yay</a>'
+// Получаем результат в виде строки: '<q class="quote">Пришел, увидел, отшаблонизировал.</q>'
 ```
 
 ### Движок рендеринга BEMTREE:
