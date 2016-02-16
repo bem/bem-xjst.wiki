@@ -8,8 +8,8 @@
 
 ```js
 var bemxjst = require('bem-xjst');
-// Начиная с v5.0.0 BEM-XJST содержит движка два BEMHTML и BEMTREE.
-// Выбираем движок BEMHTML:
+// BEM-XJST содержит движка два BEMHTML и BEMTREE (начиная с v5.0.0)
+// Выбираем движок BEMHTML
 var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблоны с помощью метода compile
@@ -17,14 +17,11 @@ var templates = bemhtml.compile(function() {
     block('text').tag()('span');
 });
 
+// Добавляем данные в формате BEMJSON
 var bemjson = [
     { block: 'text', content: 'Первый' },
     { block: 'text', content: 'Второй' }
 ];
-
-// В результате в templates будет объект с методами:
-// compile() — добавить еще шаблонов 
-// apply() — шаблонизация входных данных
 
 // Применяем шаблоны
 var html = templates.apply(bemjson);
