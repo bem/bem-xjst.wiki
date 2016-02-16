@@ -47,7 +47,7 @@ var result = templates.apply(bemjson);
     block: 'phone',
     content: {
         mask: '8-800-×××-××-××',
-        mandatory: true }
+        mandatory: true
     }
 }
 ```
