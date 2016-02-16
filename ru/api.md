@@ -19,12 +19,12 @@ var templates = bemhtml.compile(function() {
     block('quote').tag()('q');
 });
 
-// Добавляем данные:
+// Добавляем данные
 var bemjson = { block: 'quote', content: 'Пришел, увидел, отшаблонизировал.' };
 
-// Применяем шаблоны к BEMJSON-у:
-templates.apply(bemjson);
-// Получаем результат в виде строки: '<q class="quote">Пришел, увидел, отшаблонизировал.</q>'
+// Применяем шаблоны
+var html = templates.apply(bemjson);
+// html будет содержать строку: '<q class="quote">Пришел, увидел, отшаблонизировал.</q>'
 ```
 
 ### Движок рендеринга BEMTREE:
@@ -34,15 +34,22 @@ var bemtree = bemxjst.bemtree;
 
 // Добавляем шаблон
 var templates = bemtree.compile(function() {
-    block('b').content()('yay');
+    block('phone').content()({ mask: '8-800-×××-××-××', mandatory: true });
 });
 
-// Добавляем данные:
-var bemjson = { block: 'b' };
+// Добавляем данные
+var bemjson = { block: 'phone' };
 
-// Применяем шаблон к BEMJSON-у
-templates.apply(bemjson);
-// Получаем результат в виде BEMTREE-объекта: { block: 'b', content: 'yay' }
+// Применяем шаблоны
+var result = templates.apply(bemjson);
+// result будет содержать объект:
+{
+    block: 'phone',
+    content: {
+        mask: '8-800-×××-××-××',
+        mandatory: true }
+    }
+}
 ```
 
 
