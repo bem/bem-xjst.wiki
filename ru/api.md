@@ -86,9 +86,7 @@ html = templates.apply(bemjson);
 
 ```js
 var bemxjst = require('bem-xjst');
-var templates = bemxjst.bemhtml.compile(function() {
-        block('control').elem('input').elemMod('visible', true).tag()('input');
-    }, {
+var templates = bemxjst.bemhtml.compile(function() {}, {
         // Настройка БЭМ-нейминга
         naming: {
             elem: '__',
@@ -97,13 +95,16 @@ var templates = bemxjst.bemhtml.compile(function() {
     });
 
 var bemjson = {
-    block: 'control',
-    elem: 'input',
-    elemMods: { visible: true }
+    block: 'page',
+    mods: { theme: 'gray' },
+    content: {
+        elem: 'head',
+        elemMods: { type: 'short' }
+    }
 };
 
 var html = templates.apply(bemjson);
-// html: '<input class="control__input control__input_visible" />'
+// html: '<div class="page page_theme_gray"><div class="page__head page__head_type_short"></div></div>'
 ```
 Подробнее про [cоглашение по именованию](https://ru.bem.info/method/naming-convention/) на bem.info.
 
