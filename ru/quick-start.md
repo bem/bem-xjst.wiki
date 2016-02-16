@@ -2,7 +2,9 @@
 
 ## Установка
 
-`npm install bem-xjst`
+Для использования BEM-XJST вам понадобится [node.js](https://nodejs.org/) и [npm](https://www.npmjs.com/).
+
+Установка: `npm install bem-xjst`
 
 ## Простой пример
 
