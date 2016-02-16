@@ -58,19 +58,25 @@ var result = templates.apply(bemjson);
 Чтобы добавить шаблоны к экземпляру `templates` воспользуйтесь методом .compile().
 ```js
 var bemxjst = require('bem-xjst');
+
+// Создаём экземпляр класса templates
 var templates = bemxjst.bemhtml.compile(function() {
-    block('b').tag()('a');
+    block('header').tag()('h1');
 });
 
-templates.apply({ block: 'b' }); 
-// Результат: '<a class="b"></a>'
+// Добавляем данные
+var bemjson = { block: 'header', content: 'Документация' };
 
+var html = templates.apply(bemjson); 
+// html: '<h1 class="header">Документация</h1>'
+
+// Добавляем шаблоны к уже созданному экземпляру класса templates
 templates.compile(function() {
-    block('b').content()('Hi, folks!');
+    block('header').tag()('h2');
 });
 
-templates.apply({ block: 'b' }); 
-// Результат: '<a class="b">Hi, folks!</a>'
+html = templates.apply(bemjson); 
+// html: '<h2 class="header">Документация</h2>'
 ```
 
 
@@ -81,9 +87,7 @@ templates.apply({ block: 'b' });
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
-    block('b').elem('e').elemMod('m', 'v').content()(function() {
-        return 'Hello, templates! :-)';
-    });
+    block('control').elem('input').elemMod('visible', true).tag()('input');
 }, {
     // Настройка БЭМ-нейминга
     naming: {
@@ -91,9 +95,14 @@ var templates = bemxjst.bemhtml.compile(function() {
         mod: '_'
     }
 });
+var bemjson = {
+    block: 'control',
+    elem: 'input',
+    elemMods: { visible: true }
+};
 
-console.log(templates.apply({ block: 'b', elem: 'e', elemMods: { m: 'v' } }));
-// Результат: '<div class="b__e_m_v">Hello, templates! :-)</div>'
+var html = templates.apply(bemjson);
+// html: '<input class="control__input control__input_visible" />'
 ```
 
 ### `BEMContext`
