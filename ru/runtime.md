@@ -79,7 +79,7 @@ block('b')(
 block('b2').mode('custom')('in b2'); // не будет вызван
 block('b1').mode('custom')('in b1'); // будет вызван вместо первого
 block('b1').content()(function() {
-  return apply('custom', { block: 'b2' });
+    return apply('custom', { block: 'b2' });
 });
 ```
 
@@ -100,9 +100,9 @@ applyNext(newctx)
 ```js
 block('link').tag()('a');
 block('link').tag()(function() {
-   var res = applyNext();
-   // res === 'a'
-   return res;
+    var res = applyNext();
+    // res === 'a'
+    return res;
 });
 ```
 
@@ -151,7 +151,7 @@ block('b2').elem('e').content()(function() { return this.wtf; })
 ```js
 local(obj)(function() {
     // здесь obj доступен как this
-    return ...
+    return …
 })
 ```
 Конструкция `local` используется для временного расширения this, доступного в теле шаблона, а также для последующих операций.
@@ -159,18 +159,20 @@ local(obj)(function() {
 Пример:
 
 ```js
+// BEMJSON: 
+{ block: 'b1', elem: 'e' }
+// Шаблон:
 block('b1').elem('e').content()(function() {
-  var blockName = this.block;
-  var res = local({ block: 'new' })(function() {
-    return [
-        this.block, // 'new'
-        '__',
-        this.elem // 'e'
-    ].join('')
-  });
-  return [ blockName, res ].join(', ');
+    var blockName = this.block;
+    var res = local({ block: 'new' })(function() {
+        return [
+            this.block, // 'new'
+            '__',
+            this.elem // 'e'
+        ].join('')
+    });
+    return [ blockName, res ].join(', ');
 });
-// BEMJSON: { block: 'b1', elem: 'e' }
 // Результат шаблонизации: '<div class="b1__e">b1, new__e</div>'
 ```
 
