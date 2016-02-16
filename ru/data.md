@@ -41,7 +41,7 @@
   attrs: { id: 'uniq' }
 }
 // В результате шаблонизации BEMHTML:
-'<p class="para i-bem" data-bem=\'{"para":{}}\' id="uniq">test</p>'
+'<p class="para i-bem" data-bem='{"para":{}}' id="uniq">test</p>'
 ```
 
 ### Пример 3: простой текст на выходе
