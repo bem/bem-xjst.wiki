@@ -105,7 +105,7 @@ var bemjson = {
 var html = templates.apply(bemjson);
 // html: '<input class="control__input control__input_visible" />'
 ```
-Подробнее на bem.info: [cоглашение по именованию](https://ru.bem.info/method/naming-convention/).
+Подробнее про [cоглашение по именованию](https://ru.bem.info/method/naming-convention/) на bem.info.
 
 ### `BEMContext`
 
