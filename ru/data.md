@@ -7,23 +7,42 @@
 
 ### block
 
-`block` {String} имя блока
+`block` {String} имя блока. Пример:
+
+```js
+{ block: 'page' }
+```
+
+### content
+
+`content` {*} Дочерние узлы. Пример:
+```js
+{
+    block: 'page'
+    content: [
+        { block: 'header'},
+        { block: 'content', content: '…' },
+        '© 2017'
+    ]
+}
+```
 
 ### mods
 
-`mods` {Object} хеш модификаторов блока (не будет учитываться если не указан блок). Пример:
+`mods` {Object} хеш модификаторов блока. Ключами могу быть любые валидные ключи для js-объектов. Значениями могут быть строки или булев тип. Пример:
 ```js
 // BEMJSON
 {
-    block: 'page',
-    mods: { type: 'index' }
+    block: 'tab',
+    mods: { name: 'index', visible: true }
 }
-// Результат шаблонизации BEMHTML: '<div class="page page_type_index"></div>'
+// Результат шаблонизации BEMHTML: '<div class="tab tab_name_index tab_visible"></div>'
 ```
-На узел BEMJSON, в котором описан блок с модификатором будут матчится шаблоны и на блок и на блок с модификатором:
+
+На узел, в котором описан блок с модификатором будут матчится шаблоны и на этот блок и шаблоны на этот блок с подходящими модификаторами:
 ```js
-block('page').content()('test');
-block('page').mod('type', 'index').content()(function() { return applyNext() + ' opa!'; })
+block('page').tag()('body');
+block('page').mod('type', 'index').mix()({ block: 'mixed' });
 ```
 
 `mods` будет проигнорирован если указаны `elem` и `elemMods`. Пример:
@@ -32,25 +51,37 @@ block('page').mod('type', 'index').content()(function() { return applyNext() + '
 {
     block: 'control',
     // Будет проигнорирован так как указаны elem и elemMods
-    mods: { type: 'nav', visible: true },
-    elem: 'input', elemMods: { type: 'search' }
+    mods: { type: 'nav' },
+    elem: 'input', 
+    elemMods: { type: 'search' }
 }
 // Результат шаблонизации BEMHTML: '<div class="control__input control__input_type_search"></div>'
 ```
 
 
 ### elem
-`elem` {String} имя элемента
+`elem` {String} имя элемента. Пример:
+```js
+{
+    block: 'page',
+    content: {
+        // В этом узле блок указывать не обязательно, он будет взят из контекста (page).
+        elem: 'header'
+    }
+}
+```
 
 
 ### elemMods
 
-`elemMods` {Object}  хеш модификаторов элемента (не будет учитываться если не указан элемент)
-
-
-### content
-
-`content` {*} содержимое сущности
+`elemMods` {Object}  хеш модификаторов элемента. `elemMods` не будет учитываться если не указан элемент.
+```js
+{
+    block: 'page',
+    elem: 'header',
+    elemMods: { type: 'search' }
+}
+```
 
 
 ### js
