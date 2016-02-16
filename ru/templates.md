@@ -30,7 +30,7 @@
 * `elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 * `mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
 * `elemMod({String} elemModName, {String|Boolean} elemModVal)` проверка значения модификатора элемента.
-* `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать булев тип.
+* `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать булев тип, любой другой тип будет приведен Boolean.
 
 Каждый шаблон должен содержать предикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`
 
