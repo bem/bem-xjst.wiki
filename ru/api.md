@@ -88,7 +88,10 @@ html = templates.apply(bemjson);
 
 ```js
 var bemxjst = require('bem-xjst');
-var templates = bemxjst.bemhtml.compile(function() {}, {
+var templates = bemxjst.bemhtml.compile(function() {
+    // В этом примере мы не определяем пользовательских шаблонов.
+    // Для рендеринга HTML будет использовано поведение шаблонизатора по умолчанию.
+    }, {
         // Настройка БЭМ-нейминга
         naming: {
             elem: '__',
