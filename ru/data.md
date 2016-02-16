@@ -86,30 +86,86 @@ block('page').mod('type', 'index').mix()({ block: 'mixed' });
 
 ### js
 
-`js` {Boolean|Object} js-параметры (если не falsy, то миксует i-bem и добавляет содержимое в js-параметры)
+`js` {Boolean|Object} js-параметры. Если значение не falsy, то миксует i-bem и добавляет содержимое в js-параметры.
+```js
+{
+   block: 'link',
+   js: true
+}
+// Результат: '<div class="link i-bem" data-bem='{"link":{}}'></div>'
+```
+
+Значения будут экранированы:
+```js
+{
+   block: 'link',
+   js: { title: 'film "Sid&Nancy"' }
+}
+// Результат: '<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid&amp;Nancy&#39;"}}'></div>'
+```
 
 ### mix
 
-`mix` {Object|Array} сущности, которые нужно примиксовать к текущей 
+`mix` {Object|Array} БЭМ-сущности, которые нужно примиксовать к текущей.
+```js
+{
+    block: 'link',
+    mix: { block: 'controller' }
+}
+// Результат: '<div class="link controller"></div>'
+``` 
 
 
 ### attrs
 
-`attrs` {Object} хеш HTML-атрибутов
+`attrs` {Object} хеш HTML-атрибутов. Все значения будут экранированы. Пример:
+```js
+{
+    attrs: {
+        id: 'anchor',
+        name: 'Мультфильм "Tom & Jerry"'
+    }
+}
+// Результат: '<div id="anchor" name="Мультфильм &quot;Tom &amp; Jerry&quot;"></div>'
+```
 
 
 ### bem
 
-`bem` {Boolean} нужно ли рендерить HTML-класс с именем БЭМ-сущности
+`bem` {Boolean} указывает шаблонизатору нужно ли пропустить этап генерации HTML-класса с именем БЭМ-сущности.
+```js
+{
+    block: 'menu',
+    elem: 'item',
+    bem: false
+}
+// Результат: '<div></div>'
+```
+
 
 ### cls
 
-`cls` {String} HTML-класс
+`cls` {String} HTML-класс не пренадлежащий к БЭМ-предметной области (блок-элемент-модификатор). Примером использования может послужить применение [микроформатов](http://microformats.org/) и семантической разметки из [schema.org](https://schema.org/).
+
+```js
+{
+    block: 'user',
+    cls: 'vcard',
+    content: 'Андрей Линде'
+}
+// Результат: '<div class="user vcard">Андрей Линде</div>'
+```
 
 ### tag
 
-`tag` {String} HTML-тег (`null`, `0`, `NaN`, `false`, `''` укажет шаблонизатору не выводить тег)
-
+`tag` {String|*} HTML-тег. `null`, `0`, `NaN`, `false`, `''` укажет движку BEMHTML пропустить этап генерации HTML-тега.
+```js
+{
+    tag: false,
+    content: 'start'
+}
+// В результате шаблонизации BEMHTML будет строка 'start'
+```
 
 ### Пользовательские поля
 
@@ -138,14 +194,6 @@ block('page').mod('type', 'index').mix()({ block: 'mixed' });
 }
 // В результате шаблонизации BEMHTML:
 '<div class="map i-bem" data-bem='{"map":{}}' id="metro"></div>'
-```
-
-### Пример 3: простой текст на выходе
-```js
-{ tag: '', content: 'start' }
-// В результате шаблонизации BEMHTML: 
-'start' 
-// Так как tag === '', то BEMHTML пропустить этап генерации HTML-тега.
 ```
 
 ### Пример 4: дерево БЭМ-сущностей
