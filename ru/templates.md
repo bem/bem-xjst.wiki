@@ -46,8 +46,8 @@ block('page')
 
 Следующие два шаблона эквивалентны с точки зрения BEM-XJST:
 ```js
-block('footer').elem('copyright')(тело_шаблона);
-elem('copyright').block('footer')(тело_шаблона);
+block('link').elem('icon')(тело_шаблона);
+elem('icon').block('link')(тело_шаблона);
 ```
 
 Чтобы не повторять одинаковые предикаты, например, для блока `link`:
