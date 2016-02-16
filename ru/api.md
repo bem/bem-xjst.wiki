@@ -16,7 +16,7 @@ var bemhtml = bemxjst.bemhtml;
 
 // Добавляем шаблон
 var templates = bemhtml.compile(function() {
-  block('link').tag()('');
+    block('link').tag()('');
 });
 
 // Добавляем данные:
@@ -75,7 +75,7 @@ templates.apply({ block: 'b' });
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
     block('b').elem('e').elemMod('m', 'v').content()(function() {
-      return 'Hello, templates! :-)';
+        return 'Hello, templates! :-)';
     });
 }, {
     // Настройка БЭМ-нейминга
@@ -99,7 +99,7 @@ templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username
 // Добавление шаблонов
 templates.compile(function() {
     block('b').content()(function() {
-      return this.hi('templates');
+        return this.hi('templates');
     });
 });
 // Применение шаблонов
@@ -116,7 +116,7 @@ var bemxjst = require('bem-xjst');
 var bundle = bemxjst.bemhtml.generate(function() {
     // пользовательские шаблоны
     // ...
-  });
+});
 
 // В bundle будет строка, содержащяя JS-код ядра BEMHTML и пользовательских шаблонов
 ```
