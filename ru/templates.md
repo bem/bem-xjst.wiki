@@ -30,7 +30,7 @@
 * `elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 * `mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
 * `elemMod({String} elemModName, {String|Boolean} elemModVal)` проверка значения модификатора элемента.
-* `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать булев тип, любой другой тип будет приведен Boolean.
+* `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать булев тип, любой другой тип будет приведен к Boolean.
 
 Каждый шаблон должен содержать предикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`
 
@@ -60,8 +60,8 @@ block('link').elem('text')(тело_шаблона_2);
 …можно использовать вложенную структуру: подпредикаты помещаются в тело общего подпредиката и отделяются друг от друга запятыми.
 ```js
 block('link')(
-  elem('icon')(тело_шаблона_1),
-  elem('text')(тело_шаблона_2)
+    elem('icon')(тело_шаблона_1),
+    elem('text')(тело_шаблона_2)
 );
 ```
 Уровень вложенности подпредикатов не ограничен.
@@ -83,23 +83,22 @@ block('*').match(function() { return false; })(
 ```HTML
 <!-- мода def() -->
 <div <!-- открывающий и закрывающий элемент HTML-тега зависит от моды tag() -->
-  class="
-    link   <!-- имя БЭМ-cущности строится из полей block/mods/elem/elemMods -->
-    mixed  <!-- мода mix() -->
-    cls    <!-- мода cls() -->
-    i-bem  <!-- мода bem() -->
-  "
+    class="
+        link   <!-- имя БЭМ-cущности строится из полей block/mods/elem/elemMods -->
+        mixed  <!-- мода mix() -->
+        cls    <!-- мода cls() -->
+        i-bem  <!-- мода bem() -->
+    "
 
-  <!-- мода bem() -->
-  data-bem='
-    {"link":{}}
-  '
+    <!-- мода bem() -->
+    data-bem='
+        {"link":{}}
+    '
 
-  <!-- мода attr() -->
-  id="my-dom-node"
+    <!-- мода attr() -->
+    id="my-dom-node"
 >
-  <!-- мода content() -->
-  content
+    Содержимое тега <!-- мода content() -->
 </div> <!-- закрывающий элемент тега тоже зависит от моды tag() -->
 ```
 
@@ -135,7 +134,6 @@ block('b').content()('test');
 ##### `def`
 
 Особый статус имеет мода `def` (сокращение от default), которая отвечает за генерацию результата в целом. В рамках этой моды задан набор и порядок прохождения остальных мод, а также определена процедура сборки финального представления HTML-элемента или BEMJSON из фрагментов, сгенерированных в остальных модах. Написание шаблона, который переопределяет поведение в данной моде, позволяет полностью контролировать генерацию элемента непосредственно из шаблона, не пользуясь стандартными модами, позволяющими генерировать выходной элемент по частям.
-
 
 
 #### Моды, используемые для генерации HTML
@@ -229,13 +227,13 @@ block('quote').wrap()(function() {
     };
 });
 // Результат шаблонизации:
-// <div class="quote-wrap">
-//     <q class="quote">
-//         <div class="quote-wrap">
-//             <q class="quote">Docendo discimus</q>
-//         </div>
-//     </q>
-// </div>
+<div class="quote-wrap">
+    <q class="quote">
+        <div class="quote-wrap">
+            <q class="quote">Docendo discimus</q>
+        </div>
+    </q>
+</div>
 ```
 
 ### Пользовательские моды
@@ -266,10 +264,10 @@ block('control')(
     elem('label').tag()('label')
 );
 // Результат шаблонизации:
-// <div class="control">
-//     <label class="control__label" for="username-control"></label>
-//     <input class="control__input" name="username" value="miripiruni" id="username-control" />
-// </div>
+<div class="control">
+    <label class="control__label" for="username-control"></label>
+    <input class="control__input" name="username" value="miripiruni" id="username-control" />
+</div>
 ```
 ## Что доступно в теле шаблона?
 
@@ -301,7 +299,7 @@ block('control')(
 * `this.mods` {Object} модификаторы блока явно указанные в текущем узле
 *`this.elemMods` {Object} модификаторы элемента явно указанные в текущем узле
 
-Обратите внимание, что объекты this.mods и this.elemMods всегда присутсвуют, поэтому проверки на их наличие в теле шаблона лишние:
+Обратите внимание, что объекты this.mods и this.elemMods всегда присутствуют, поэтому проверки на их наличие в теле шаблона лишние:
 ```js
 block('page').match(function() {
     // Неправильно:
@@ -331,7 +329,8 @@ console.log(templates.apply({
     specialField: 'test',
     content: [ {block: 'b2'}, 'the end' ]
 }));
-// Результат: 'test, b2, the end'
+// Результат: 
+'test, b2, the end'
 ```
 
 
@@ -357,36 +356,37 @@ console.log(templates.apply({
 Пример нумерации позиций во входном БЭМ-дереве:
 ```js
 {
-  block: 'page',          // this.position === 1
-  content: [
-    { block: 'head' },    // this.position === 1
-    'text',               // this.position === undefined
-    {
-      block: 'menu',      // this.position === 2
-      content: [
-        { elem: 'item' }, // this.position === 1
-        'text',           // this.position === undefined
-        { elem: 'item' }, // this.position === 2
-        { elem: 'item' }  // this.position === 3
-      ]
-    }
-  ]
+    block: 'page',          // this.position === 1
+    content: [
+        { block: 'head' },    // this.position === 1
+        'text',               // this.position === undefined
+        {
+            block: 'menu',      // this.position === 2
+            content: [
+                { elem: 'item' }, // this.position === 1
+                'text',           // this.position === undefined
+                { elem: 'item' }, // this.position === 2
+                { elem: 'item' }  // this.position === 3
+            ]
+        }
+    ]
 }
 ```
+
 БЭМ-дерево может быть достроено в процессе выполнения шаблонов с помощью шаблонов по моде def или content. Такое динамическое изменение БЭМ-дерева учитывается при вычислении позиции.
 
 Функция определения последней БЭМ-сущности среди соседей `isLast` возвратит `false` если в массиве, содержащем узлы, последний элемент не является БЭМ-сущностью. Например:
 ```js
-  block('b1')(
+block('b1')(
     content()([
         { block: 'b2' },
         { block: 'b3' }, // this.isLast() === false
         'text'
     ])
-  )
+);
 ```
 
-Такое поведение объясняется тем, что в целях оптимизации BEMHTML не выполняет предварительного полного обхода БЭМ-дерева. Поэтому в момент обработки блока `b3` уже известна длина массива (`b3` не является последним элементом), но еще не известно, что последний элемент не является БЭМ-сущностью и не получит номера позиции.
+Такое поведение объясняется тем, что в целях оптимизации BEMHTML не выполняет предварительного обхода БЭМ-дерева. Поэтому в момент обработки блока `b3` уже известна длина массива (`b3` не является последним элементом), но еще неизвестно, что последний элемент не является БЭМ-сущностью и не получит номера позиции.
 
 На практике описанный случай не должен порождать ошибок, так как проверка на первую/последнюю БЭМ-сущность обычно применяется к автоматически сгенерированным спискам сущностей, в которые не имеет смысла включать данные других типов.
 
@@ -401,38 +401,38 @@ console.log(templates.apply({
 { block: 'input', label: 'Имя', value: 'Иван' }
 // Шаблон
 block('input')(
-  tag()(''),
-  content()(function() {
-    return [
-      {
-        tag: 'label',
-        attrs: { for: this.generateId() },
-        content: this.ctx.label
-      },
-      {
-        tag: 'input',
-        attrs: {
-          id: this.generateId(), 
-          value: this.ctx.value
-        }
-      }
-    ];
-  })
+    tag()(''),
+    content()(function() {
+        return [
+            {
+                tag: 'label',
+                attrs: { for: this.generateId() },
+                content: this.ctx.label
+            },
+            {
+                tag: 'input',
+                attrs: {
+                    id: this.generateId(), 
+                    value: this.ctx.value
+                }
+            }
+        ];
+    })
 );
 // Результат:
-// <label for="uniq14554008891071">Имя</label>
-// <input id="uniq14554008891071" value="Иван" />
+<label for="uniq14554008891071">Имя</label>
+<input id="uniq14554008891071" value="Иван" />
 ```
 
 #### `this.extend()`
 
 #### Другие хелперы
-* `this.isArray(arg)` Проверяет, является ли `arg` массивом.
-* `this.isSimple(arg)` Проверяет, является ли `arg` примитивным JavaScript-типом.
-* `this.isShortTag(tagName)` Проверяет, является ли `tagName` тегом не требующим закрывающего элемента.
+* `this.isArray({*} arg)` Проверяет, является ли `arg` массивом.
+* `this.isSimple({*} arg)` Проверяет, является ли `arg` примитивным JavaScript-типом.
+* `this.isShortTag({String} tagName)` Проверяет, является ли `tagName` тегом не требующим закрывающего элемента.
 
 #### `this.reapply()`
-Это возможность отшаблонизировать произвольные BEMJSON-данные находясь в теле шаблона и получить в результате строку.
+Это возможность отшаблонизировать произвольные BEMJSON-данные находясь в теле шаблона и получить в результате строку. 
 
 ```js
 // BEMJSON: { block: 'a' }
@@ -443,11 +443,11 @@ block('a').content()(function() {
         res
     ];
 });
-// Result:
-// <div class="a">
-//    string
-//    <div class="b b_m_v"></div>
-//</div>
+// Результат:
+<div class="a">
+    string
+    <div class="b b_m_v"></div>
+</div>
 ```
 
 
@@ -455,7 +455,7 @@ block('a').content()(function() {
 
 Контекст доступный в теле шаблона может быть расширен пользователем.
 
-Либо функцией oninit, там же где вы пишете шаблоны:
+1. Либо функцией oninit, там же, где вы пишете шаблоны:
 ```js
 var bemxjst = require('bem-xjst');
 
@@ -470,12 +470,14 @@ var templates = bemxjst.bemhtml.compile(function() {
     });
 });
 
+var bemjson = { block: 'b' };
+
 // Применение шаблонов
-console.log(templates.apply({ block: 'b' }));
-// Результат: <div class="b">Hello, username</div>
+var html = templates.apply(bemjson);
+// html будет содержать строку: '<div class="b">Hello, username</div>'
 ```
 
-Либо расширением прототипа BEMContext
+2. Либо расширением прототипа BEMContext
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
@@ -483,13 +485,14 @@ var templates = bemxjst.bemhtml.compile('');
 templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
 // Добавление шаблонов
 templates.compile(function() {
-  block('b').content()(function() {
-    return this.hi('templates');
-  });
+    block('b').content()(function() {
+        return this.hi('templates');
+    });
 });
+var bemjson = { block: 'b' };
 // Применение шаблонов
-console.log(templates.apply({ block: 'b' }));
-// Результат: <div class="b">Hello, templates</div>
+var html = templates.apply(bemjson));
+// html будет содержать строку: '<div class="b">Hello, templates</div>'
 ```
 
 ### Методы для управления шаблонизацией
