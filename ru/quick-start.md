@@ -27,8 +27,8 @@ var bemjson = [
 // apply() — шаблонизация входных данных
 
 // Применяем шаблоны
-console.log(templates.apply(bemjson));
-// Результат шаблонизации: '<span class="text">Первый</span><span class="text">Второй</span>'
+var html = templates.apply(bemjson);
+// html будет содержать строку: '<span class="text">Первый</span><span class="text">Второй</span>'
 ```
 ***
 
