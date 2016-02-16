@@ -5,6 +5,20 @@
 
 ## Соглашение о стандартных полях BEMJSON
 
+* [block](#block)
+* [content](#content)
+* [mods](#mods)
+* [elem](#elem)
+* [elemMods](#elemMods)
+* [js](#js)
+* [mix](#mix)
+* [attrs](#attrs)
+* [bem](#bem)
+* [cls](#cls)
+* [tag](#tag)
+* [Пользовательские поля](#)
+
+
 ### block
 
 `block` {String} имя блока. Пример:
@@ -151,6 +165,7 @@
 // Результат: '<div class="user vcard">Андрей Линде</div>'
 ```
 
+
 ### tag
 
 `tag` {String|*} HTML-тег. `null`, `0`, `NaN`, `false`, `''` укажет движку BEMHTML пропустить этап генерации HTML-тега.
@@ -161,6 +176,7 @@
 }
 // В результате шаблонизации BEMHTML будет строка 'start'
 ```
+
 
 ### Пользовательские поля
 
