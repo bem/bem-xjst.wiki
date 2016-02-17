@@ -324,3 +324,5 @@ block('control')(
     <input class="control__input" name="username" value="miripiruni" id="username-control" />
 </div>
 ```
+
+Читать далее: [runtime](https://github.com/bem/bem-xjst/wiki/templates-context)
