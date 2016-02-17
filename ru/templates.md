@@ -208,20 +208,25 @@ block('b').content()('test');
 #### Моды-хелперы
 
 ##### `once`
-Для одноразового применения шаблонов. Если шаблон выполнился один раз, то он больше не будет вызван в рамках одного вызова apply().
+Для одноразового применения шаблонов. Если шаблон выполнился один раз, то он больше не будет вызван в рамках одного вызова apply(). Пример:
 
 ```js
 // BEMJSON
 [ { block: 'b' }, { block: 'b' }, { block: 'b' } ]
-// Шаблоны
+```
+Шаблоны:
+```js
 block('a').once().def()('a');
 block('b').replace()(function(){
     return { block: 'a' };
 });
-// Результат
-// a
-// <div class="a"></div>
-// <div class="a"></div>
+```
+
+Результат шаблонизации BEMHTML:
+```html
+a
+<div class="a"></div>
+<div class="a"></div>
 ```
 
 `this.reapply(BEMJSON)` сбрасывает поведение `once`. Пример:
@@ -229,24 +234,33 @@ block('b').replace()(function(){
 ```js
 // BEMJSON
 [ { block: 'b' }, { block: 'b' }, { block: 'b' } ]
-// Шаблоны
+```
+Шаблоны:
+```js
 block('a').once().def()('a');
 block('b').replace()(function(){
     return this.reapply({ block: 'a' });
 });
-// Результат
-// 'aaa'
+```
+
+Результат шаблонизации BEMHTML:
+```html
+aaa
 ```
 
 ##### `replace`
-Для подмены текущего узла (сматчились на узел, а рендерим произвольную сущность).
+Для подмены текущего узла (сматчились на узел, а рендерим произвольную сущность). Пример:
 ```js
 // BEMJSON
 { block: 'b1' }
-// Шаблоны
+```
+Шаблоны:
+```js
 block('b2').content()('replaced');
 block('b1').replace()({ block: 'b2' });
-// Результат
+```
+Результат шаблонизации BEMHTML:
+```html
 <div class="b2">replaced</div>
 ```
 
@@ -265,14 +279,18 @@ block('b1').replace()({ block: 'b2' });
         content: 'Docendo discimus'
     }
 }
-// Шаблон
+```
+Шаблон:
+```js
 block('quote').wrap()(function() {
     return {
         block: 'quote-wrap',
         content: this.ctx
     };
 });
-// Результат шаблонизации:
+```
+Результат шаблонизации BEMHTML:
+```
 <div class="quote-wrap">
     <q class="quote">
         <div class="quote-wrap">
@@ -283,11 +301,13 @@ block('quote').wrap()(function() {
 ```
 
 ### Пользовательские моды
-Вы можете определить свою моду и использовать её в теле шаблона.
+Вы можете определить свою моду и использовать её в теле шаблона. Пример:
 ```js
-// BEMJSON:
+// BEMJSON
 { block: 'control', name: 'username', value: 'miripiruni' }
-// Шаблон:
+```
+Шаблон:
+```js
 block('control')(
     mode('id')('username-control'), // Кастомная мода с именем id
     content()(function() {
@@ -309,7 +329,10 @@ block('control')(
     elem('input').tag()('input'),
     elem('label').tag()('label')
 );
-// Результат шаблонизации:
+```
+
+Результат шаблонизации BEMHTML:
+```html
 <div class="control">
     <label class="control__label" for="username-control"></label>
     <input class="control__input" name="username" value="miripiruni" id="username-control" />
@@ -352,7 +375,7 @@ block('page').match(function() {
     return this.mods && this.mods.type === 'index' && this.ctx.weather;
     // Правильно:
     return this.mods.type === 'index' && this.ctx.weather;
-}).def(…);
+}).def()(function() { return … });
 ```
 
 
@@ -375,8 +398,10 @@ console.log(templates.apply({
     specialField: 'test',
     content: [ {block: 'b2'}, 'the end' ]
 }));
-// Результат: 
-'test, b2, the end'
+```
+Результат шаблонизации BEMHTML:
+```html
+test, b2, the end
 ```
 
 
@@ -443,9 +468,11 @@ block('b1')(
 
 Пример использования:
 ```js
-// BEMJSON:
+// BEMJSON
 { block: 'input', label: 'Имя', value: 'Иван' }
-// Шаблон
+```
+Шаблон
+```js
 block('input')(
     tag()(''),
     content()(function() {
@@ -465,7 +492,9 @@ block('input')(
         ];
     })
 );
-// Результат:
+```
+Результат шаблонизации BEMHTML:
+```html
 <label for="uniq14554008891071">Имя</label>
 <input id="uniq14554008891071" value="Иван" />
 ```
@@ -480,8 +509,12 @@ block('input')(
 #### `this.reapply()`
 Это возможность отшаблонизировать произвольные BEMJSON-данные находясь в теле шаблона и получить в результате строку. 
 
+BEMJSON:
 ```js
-// BEMJSON: { block: 'a' }
+{ block: 'a' }
+```
+Шаблон:
+```js
 block('a').content()(function() {
     var res = this.reapply({block: 'b', mods: { m: 'v' } });
     return [
@@ -489,7 +522,9 @@ block('a').content()(function() {
         res
     ];
 });
-// Результат:
+```
+Результат шаблонизации BEMHTML:
+```html
 <div class="a">
     string
     <div class="b b_m_v"></div>
@@ -520,7 +555,10 @@ var bemjson = { block: 'b' };
 
 // Применение шаблонов
 var html = templates.apply(bemjson);
-// html будет содержать строку: '<div class="b">Hello, username</div>'
+```
+html будет содержать строку:
+```html
+<div class="b">Hello, username</div>
 ```
 
 2. Либо расширением прототипа BEMContext
@@ -538,7 +576,10 @@ templates.compile(function() {
 var bemjson = { block: 'b' };
 // Применение шаблонов
 var html = templates.apply(bemjson));
-// html будет содержать строку: '<div class="b">Hello, templates</div>'
+```
+`html` будет содержать строку:
+```html
+<div class="b">Hello, templates</div>
 ```
 
 ### Методы для управления шаблонизацией
