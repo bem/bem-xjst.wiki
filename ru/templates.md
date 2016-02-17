@@ -26,13 +26,26 @@
 
 Для каждого узла входного дерева, шаблонизатор проверяет условия, указанные в шаблонах. Эти условия называются предикатами. Условия могут быть простыми — проверка имени блока/элемента или более сложными и составными — проверка значений произвольных полей в текущем узле BEMJSON.
 
-* `block({String} blockName)` поверка блока. В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
-* `elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
-* `mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
+#### block
+`block({String} blockName)` поверка блока. В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+
+Каждый шаблон должен содержать предикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`.
+
+#### elem
+`elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+
+
+#### mod
+`mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
+
+#### elemMod
 * `elemMod({String} elemModName, {String|Boolean} elemModVal)` проверка значения модификатора элемента.
+
+
+#### match
 * `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать _{Boolean}_, любой другой тип будет приведен к _{Boolean}_.
 
-Каждый шаблон должен содержать предикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`
+#### Цепочки
 
 Предикаты можно выстраивать в цепочки:
 ```js
@@ -50,6 +63,7 @@ block('link').elem('icon')(тело_шаблона);
 elem('icon').block('link')(тело_шаблона);
 ```
 
+#### Вложенные предикаты
 Чтобы не повторять одинаковые предикаты, например, для блока `link`:
 
 ```js
