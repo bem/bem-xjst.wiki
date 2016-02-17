@@ -77,6 +77,7 @@
 
 `{Object}` хеш модификаторов элемента. `elemMods` не будет учитываться если не указан элемент.
 ```js
+// BEMJSON
 {
     block: 'page',
     elem: 'header',
@@ -89,6 +90,7 @@
 
 `{*}` Дочерние узлы. Пример:
 ```js
+// BEMJSON
 {
     block: 'page'
     content: [
@@ -104,6 +106,7 @@
 
 `{Object|Object[]}` БЭМ-сущности, которые нужно [примиксовать](https://ru.bem.info/method/key-concepts/#Микс) к текущей.
 ```js
+// BEMJSON
 {
     block: 'link',
     mix: { block: 'controller' }
@@ -118,6 +121,7 @@
 
 `{Boolean|Object}` JS-параметры. Если значение не falsy, то миксует `i-bem` и добавляет содержимое в JS-параметры. По умолчанию `false`.
 ```js
+// BEMJSON
 {
    block: 'link',
    js: true
@@ -130,6 +134,7 @@
 
 Значения будут экранированы:
 ```js
+// BEMJSON
 {
    block: 'link',
    js: { title: 'film "Sid & Nancy"' }
@@ -145,6 +150,7 @@
 
 `{Boolean}` указывает шаблонизатору нужно ли добавлять классы и js-параметры для самой БЭМ-сущности и её миксов. По умолчанию `true`.
 ```js
+// BEMJSON
 {
     block: 'menu',
     elem: 'item',
@@ -161,6 +167,7 @@
 
 `{Object}` хеш HTML-атрибутов. Все значения будут экранированы. Пример:
 ```js
+// BEMJSON
 {
     attrs: {
         id: 'anchor',
@@ -179,6 +186,7 @@
 `{String}` HTML-класс или классы (через пробел) не принадлежащие к БЭМ-предметной области (блок-элемент-модификатор). Например, применение [микроформатов](http://microformats.org/) или семантической разметки из [schema.org](https://schema.org/).
 
 ```js
+// BEMJSON
 {
     block: 'user',
     cls: 'h-card p-name',
@@ -196,6 +204,7 @@
 `{Boolean|String}` HTML-тег. `false` или `''` укажет движку BEMHTML пропустить этап генерации HTML-тега.
 
 ```js
+// BEMJSON
 {
     tag: false,
     content: 'start'
@@ -211,6 +220,7 @@ start
 
 Вы можете добавлять любые другие поля с данными, чтобы потом обработать их в теле шаблона по своему усмотрению. Пример:
 ```js
+// BEMJSON
 {
     block: 'link'
     url: '/',
