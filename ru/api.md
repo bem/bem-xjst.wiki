@@ -85,6 +85,7 @@ html = templates.apply(bemjson);
 // html: '<h2 class="header">Документация</h2>'
 ```
 
+Если вам нужно собрать все шаблоны в бандл, то эффективнее использовать метод [generate](#%D0%A1%D0%BE%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5-%D0%B1%D0%B0%D0%BD%D0%B4%D0%BB%D0%B0).
 
 ## Настройки
 
