@@ -16,4 +16,4 @@
 
 
 
-Читать далее: [runtime](https://github.com/bem/bem-xjst/wiki/templates-syntax)
+Читать далее: [синтаксис шаблонов](https://github.com/bem/bem-xjst/wiki/templates-syntax)
