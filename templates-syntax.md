@@ -24,7 +24,7 @@ block(name)
  */
 elem(name)
 ```
-Проверка элемента В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+Проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 
 
 ### mod
@@ -45,7 +45,7 @@ mod(modName, modVal)
  */
 elemMod(elemModName, elemModVal)
 ```
-Ппроверка значения модификатора элемента.
+Проверка значения модификатора элемента.
 
 
 ### match
