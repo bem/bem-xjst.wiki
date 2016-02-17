@@ -27,23 +27,60 @@
 Для каждого узла входного дерева, шаблонизатор проверяет условия, указанные в шаблонах. Эти условия называются подпредикатами и составляют предикат шаблона. Условия могут быть простыми — проверка имени блока/элемента или более сложными и составными — проверка значений произвольных полей в текущем узле BEMJSON.
 
 #### block
-`block({String} blockName)` поверка блока. В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+```js
+/**
+ * @param {String} name имя блока
+ * @returns {this? подумать что написать}
+ */
+block(name)
+```
+В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 
 Каждый шаблон должен содержать подпредикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`.
 
 #### elem
-`elem({String} elemName)` проверка элемента. В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
+```js
+/**
+ * @param {String} name имя элемента
+ * @returns {this? подумать что написать}
+ */
+elem(name)
+```
+Проверка элемента В качестве elemName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 
 
 #### mod
-`mod({String} modName, {String|Boolean} modVal)` проверка значения модификатора блока.
+```js
+/**
+ * @param {String} modName имя модификатора блока
+ * @param {String|Boolean} modVal значение модификатора блока
+ * @returns {this? подумать что написать}
+ */
+mod(modName, modVal)
+```
+Проверка значения модификатора блока.
 
 #### elemMod
-* `elemMod({String} elemModName, {String|Boolean} elemModVal)` проверка значения модификатора элемента.
+```js
+/**
+ * @param {String} elemModName имя модификатора элемента
+ * @param {String|Boolean} elemModVal значение модификатора элемента
+ * @returns {this? подумать что написать}
+ */
+elemMod(elemModName, elemModVal)
+```
+Ппроверка значения модификатора элемента.
 
 
 #### match
-* `match(function() { return … })` проверка произвольного условия. В `this.ctx` будет доступен текущий BEMJSON узел. Функция должна возвращать _{Boolean}_, любой другой тип будет приведен к _{Boolean}_.
+```js
+/**
+ * @param {Function} функция возвращающая Boolean 
+ * @returns {this? подумать что написать}
+ */
+match(function() { return … })
+```
+Проверка произвольного условия. В контексте функции будут доступны все поля доступные в теле шаблона. Функция должна возвращать `Boolean`, любой другой тип будет приведен к `Boolean`.
 
 #### Цепочки
 
