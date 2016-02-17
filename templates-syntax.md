@@ -325,4 +325,4 @@ block('control')(
 </div>
 ```
 
-Читать далее: [runtime](https://github.com/bem/bem-xjst/wiki/templates-context)
+Читать далее: [что доступно в теле шаблонов?](https://github.com/bem/bem-xjst/wiki/templates-context)
