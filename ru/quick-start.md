@@ -2,7 +2,7 @@
 
 ## Установка
 
-Для использования BEM-XJST вам понадобится [Node.js](https://nodejs.org/) v0.10 и выше и [npm](https://www.npmjs.com/).
+Для использования bem-xjst вам понадобится [Node.js](https://nodejs.org/) v0.10 и выше и [npm](https://www.npmjs.com/).
 
 Установка: `npm install bem-xjst`
 
@@ -10,7 +10,7 @@
 
 ```js
 var bemxjst = require('bem-xjst');
-// BEM-XJST содержит движка два BEMHTML и BEMTREE (начиная с v5.0.0)
+// bem-xjst содержит движка два BEMHTML и BEMTREE (начиная с v5.0.0)
 // Выбираем движок BEMHTML
 var bemhtml = bemxjst.bemhtml;
 
