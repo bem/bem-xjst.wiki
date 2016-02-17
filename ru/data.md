@@ -181,13 +181,13 @@
 ```js
 {
     block: 'user',
-    cls: 'vcard',
+    cls: 'h-card p-name',
     content: 'Андрей Линде'
 }
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<div class="user vcard">Андрей Линде</div>
+<div class="user h-card p-name">Андрей Линде</div>
 ```
 
 
