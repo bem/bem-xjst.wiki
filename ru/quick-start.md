@@ -27,7 +27,11 @@ var bemjson = [
 
 // Применяем шаблоны
 var html = templates.apply(bemjson);
-// html будет содержать строку: '<span class="text">Первый</span><span class="text">Второй</span>'
+```
+
+html будет содержать строку
+```html
+<span class="text">Первый</span><span class="text">Второй</span>
 ```
 ***
 
