@@ -86,7 +86,7 @@
     block: 'page'
     content: [
         { block: 'header'},
-        { block: 'content', content: '…' },
+        { block: 'article', content: '…' },
         '© 2017'
     ]
 }
