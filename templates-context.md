@@ -245,7 +245,7 @@ var html = templates.apply(bemjson));
 
 ## Методы для управления шаблонизацией
 
-В теле шаблонов доступны методы local(), apply(), applyNext() и applyCtx(). Подробнее о них читайте в следующей секции про runtime.
+В теле шаблонов доступны методы `local`, `apply`, `applyNext` и `applyCtx`. Подробнее о них читайте в следующей секции про runtime.
 ***
 
 Читать далее: [runtime](https://github.com/bem/bem-xjst/wiki/runtime)
