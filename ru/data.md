@@ -6,14 +6,14 @@
 ## Соглашение о стандартных полях BEMJSON
 
 * [block](#block)
-* [content](#content)
-* [mods](#mods)
 * [elem](#elem)
+* [mods](#mods)
 * [elemMods](#elemMods)
-* [js](#js)
+* [content](#content)
 * [mix](#mix)
-* [attrs](#attrs)
 * [bem](#bem)
+* [js](#js)
+* [attrs](#attrs)
 * [cls](#cls)
 * [tag](#tag)
 * [Пользовательские поля](#%D0%9F%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B5-%D0%BF%D0%BE%D0%BB%D1%8F)
@@ -27,17 +27,15 @@
 { block: 'page' }
 ```
 
-### content
-
-`content` {*} Дочерние узлы. Пример:
+### elem
+`elem` {String} имя элемента. Пример:
 ```js
 {
-    block: 'page'
-    content: [
-        { block: 'header'},
-        { block: 'content', content: '…' },
-        '© 2017'
-    ]
+    block: 'page',
+    content: {
+        // В этом узле блок указывать не обязательно, он будет взят из контекста (page).
+        elem: 'header'
+    }
 }
 ```
 
@@ -68,19 +66,6 @@
 ```
 
 
-### elem
-`elem` {String} имя элемента. Пример:
-```js
-{
-    block: 'page',
-    content: {
-        // В этом узле блок указывать не обязательно, он будет взят из контекста (page).
-        elem: 'header'
-    }
-}
-```
-
-
 ### elemMods
 
 `elemMods` {Object}  хеш модификаторов элемента. `elemMods` не будет учитываться если не указан элемент.
@@ -92,6 +77,32 @@
 }
 ```
 
+
+### content
+
+`content` {*} Дочерние узлы. Пример:
+```js
+{
+    block: 'page'
+    content: [
+        { block: 'header'},
+        { block: 'content', content: '…' },
+        '© 2017'
+    ]
+}
+```
+
+
+### mix
+
+`mix` {Object|Array} БЭМ-сущности, которые нужно примиксовать к текущей.
+```js
+{
+    block: 'link',
+    mix: { block: 'controller' }
+}
+// Результат: '<div class="link controller"></div>'
+``` 
 
 ### js
 
@@ -113,16 +124,18 @@
 // Результат: '<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid&amp;Nancy&#39;"}}'></div>'
 ```
 
-### mix
 
-`mix` {Object|Array} БЭМ-сущности, которые нужно примиксовать к текущей.
+### bem
+
+`bem` {Boolean} указывает шаблонизатору нужно ли пропустить этап генерации HTML-класса с именем БЭМ-сущности.
 ```js
 {
-    block: 'link',
-    mix: { block: 'controller' }
+    block: 'menu',
+    elem: 'item',
+    bem: false
 }
-// Результат: '<div class="link controller"></div>'
-``` 
+// Результат: '<div></div>'
+```
 
 
 ### attrs
@@ -136,19 +149,6 @@
     }
 }
 // Результат: '<div id="anchor" name="Мультфильм &quot;Tom &amp; Jerry&quot;"></div>'
-```
-
-
-### bem
-
-`bem` {Boolean} указывает шаблонизатору нужно ли пропустить этап генерации HTML-класса с именем БЭМ-сущности.
-```js
-{
-    block: 'menu',
-    elem: 'item',
-    bem: false
-}
-// Результат: '<div></div>'
 ```
 
 
