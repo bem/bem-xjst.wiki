@@ -132,12 +132,12 @@
 ```js
 {
    block: 'link',
-   js: { title: 'film "Sid&Nancy"' }
+   js: { title: 'film "Sid & Nancy"' }
 }
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid&amp;Nancy&#39;"}}'></div>
+<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid &amp; Nancy&#39;"}}'></div>
 ```
 
 
