@@ -1,7 +1,6 @@
-Welcome to the bem-xjst wiki!
+## Here are some useful links
 
-Here are some useful links:
-
-[Notable-changes-between-bem-xjst@1.x-and-bem-xjst@2.x][0]
-
-[0]: https://github.com/bem/bem-xjst/wiki/Notable-changes-between-bem-xjst@1.x-and-bem-xjst@2.x
+ * [Releases notes](https://github.com/bem/bem-xjst/releases)
+ * [Migration guide from 4.x to 5.x](https://github.com/bem/bem-xjst/wiki/Migration-guide-from-4.x-to-5.x)
+ * [Changes from v1.x version](https://github.com/bem/bem-xjst/wiki/Notable-changes-between-bem-xjst@1.x-and-bem-xjst@2.x)
+ * [New documentation (Beta, Russian)](https://github.com/bem/bem-xjst/wiki/about)
