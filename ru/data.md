@@ -24,12 +24,14 @@
 `{String}` имя блока. Пример:
 
 ```js
+// BEMJSON
 { block: 'page' }
 ```
 
 ### elem
 `{String}` имя элемента. Пример:
 ```js
+// BEMJSON
 {
     block: 'page',
     content: {
