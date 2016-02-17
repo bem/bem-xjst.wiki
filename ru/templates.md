@@ -30,7 +30,6 @@
 ```js
 /**
  * @param {String} name имя блока
- * @returns {this? подумать что написать}
  */
 block(name)
 ```
@@ -42,7 +41,6 @@ block(name)
 ```js
 /**
  * @param {String} name имя элемента
- * @returns {this? подумать что написать}
  */
 elem(name)
 ```
@@ -54,7 +52,6 @@ elem(name)
 /**
  * @param {String} modName имя модификатора блока
  * @param {String|Boolean} modVal значение модификатора блока
- * @returns {this? подумать что написать}
  */
 mod(modName, modVal)
 ```
@@ -65,7 +62,6 @@ mod(modName, modVal)
 /**
  * @param {String} elemModName имя модификатора элемента
  * @param {String|Boolean} elemModVal значение модификатора элемента
- * @returns {this? подумать что написать}
  */
 elemMod(elemModName, elemModVal)
 ```
@@ -76,7 +72,6 @@ elemMod(elemModName, elemModVal)
 ```js
 /**
  * @param {Function} функция возвращающая Boolean 
- * @returns {this? подумать что написать}
  */
 match(function() { return … })
 ```
