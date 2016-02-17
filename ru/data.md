@@ -48,7 +48,10 @@
     block: 'tab',
     mods: { name: 'index', visible: true }
 }
-// Результат шаблонизации BEMHTML: '<div class="tab tab_name_index tab_visible"></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="tab tab_name_index tab_visible"></div>
 ```
 
 
@@ -62,7 +65,11 @@
     elem: 'input', 
     elemMods: { type: 'search' }
 }
-// Результат шаблонизации BEMHTML: '<div class="control__input control__input_type_search"></div>'
+```
+
+Результат шаблонизации BEMHTML:
+```html
+<div class="control__input control__input_type_search"></div>
 ```
 
 
@@ -101,7 +108,10 @@
     block: 'link',
     mix: { block: 'controller' }
 }
-// Результат: '<div class="link controller"></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="link controller"></div>
 ``` 
 
 ### js
@@ -112,7 +122,10 @@
    block: 'link',
    js: true
 }
-// Результат: '<div class="link i-bem" data-bem='{"link":{}}'></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="link i-bem" data-bem='{"link":{}}'></div>
 ```
 
 Значения будут экранированы:
@@ -121,7 +134,10 @@
    block: 'link',
    js: { title: 'film "Sid&Nancy"' }
 }
-// Результат: '<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid&amp;Nancy&#39;"}}'></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="link i-bem" data-bem='{"link":{title:"&#39;Sid&amp;Nancy&#39;"}}'></div>
 ```
 
 
@@ -134,7 +150,10 @@
     elem: 'item',
     bem: false
 }
-// Результат: '<div></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div></div>
 ```
 
 
@@ -148,7 +167,10 @@
         name: 'Мультфильм "Tom & Jerry"'
     }
 }
-// Результат: '<div id="anchor" name="Мультфильм &quot;Tom &amp; Jerry&quot;"></div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div id="anchor" name="Мультфильм &quot;Tom &amp; Jerry&quot;"></div>
 ```
 
 
@@ -162,7 +184,10 @@
     cls: 'vcard',
     content: 'Андрей Линде'
 }
-// Результат: '<div class="user vcard">Андрей Линде</div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="user vcard">Андрей Линде</div>
 ```
 
 
@@ -174,7 +199,10 @@
     tag: false,
     content: 'start'
 }
-// В результате шаблонизации BEMHTML будет строка 'start'
+```
+Результат шаблонизации BEMHTML:
+```html
+start
 ```
 
 
