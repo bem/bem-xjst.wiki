@@ -235,4 +235,4 @@ start
 
 ***
 
-Читать далее: [шаблоны](https://github.com/bem/bem-xjst/wiki/templates)
+Читать далее: [синтаксис шаблонов](https://github.com/bem/bem-xjst/wiki/templates-syntax)
