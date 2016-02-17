@@ -26,7 +26,11 @@ var bemjson = { block: 'quote', content: 'Пришел, увидел, отшаб
 
 // Применяем шаблоны
 var html = templates.apply(bemjson);
-// html будет содержать строку: '<q class="quote">Пришел, увидел, отшаблонизировал.</q>'
+```
+
+В резульате `html` будет содержать строку:
+```html
+<q class="quote">Пришел, увидел, отшаблонизировал.</q>
 ```
 
 ### Движок рендеринга BEMTREE:
@@ -109,7 +113,10 @@ var bemjson = {
 };
 
 var html = templates.apply(bemjson);
-// html: '<div class="page page_theme_gray"><div class="page__head page__head_type_short"></div></div>'
+```
+В результате `html` будет содержать строку:
+```html
+<div class="page page_theme_gray"><div class="page__head page__head_type_short"></div></div>
 ```
 Подробнее про [cоглашение по именованию](https://ru.bem.info/method/naming-convention/) на bem.info.
 
@@ -126,9 +133,17 @@ templates.compile(function() {
         return this.hi('templates');
     });
 });
+
+// Входные данные
+var bemjson = { block: 'b' };
+
 // Применение шаблонов
-console.log(templates.apply({ block: 'b' }));
-// Результат: '<div class="b">Hello, templates</div>'
+var html = templates.apply(bemjson);
+```
+
+В результате `html` будет содержать строку:
+```html
+<div class="b">Hello, templates</div>
 ```
 
 
@@ -142,7 +157,7 @@ var bundle = bemxjst.bemhtml.generate(function() {
     // ...
 });
 
-// В bundle будет строка, содержащяя JS-код ядра BEMHTML и пользовательских шаблонов
+// В bundle будет строка, содержащая JS-код ядра BEMHTML и пользовательских шаблонов
 ```
 
 ***
