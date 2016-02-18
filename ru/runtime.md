@@ -6,7 +6,7 @@
   - [apply](#apply): вызвать указанную моду.
   - [applyNext](#applynext): применить к узлу шаблоны с меньшим приоритетом, чем текущий.
   - [applyCtx](#applyctx): применить шаблоны к произвольному BEMJSON-у
-  - [local](#local) (почти никогда не нужен): для временного доопределения this в шаблоне и последующих операций
+  - [local](#local) (deprecated): для временного доопределения this в шаблоне и последующих операций
 
 ## Как работает runtime шаблонизатора
 
@@ -26,18 +26,24 @@
 
 В предикатах вы можете писать wildcard вместо имени блока или элемента БЭМ-сущности. Шаблон с таким предикатом будет приоритетнее чем шаблон с конкретным именем в предикате.
 
+Входной BEMJSON:
 ```js
-// Этот шаблон будет приоритетнее остальных из-за wildcard, даже не смотря на то, что он объявлен первым.
-block('*').content()(function() { return '#' + applyNext() + '#'; });
-block('b1').content()('ok');
-block('b2').content()('yes');
-// Входной BEMJSON:
 [
     { block: 'b1' },
     { block: 'b2' },
     { block: 'b3', content: 'ya' }
 ]
-// Результат шаблонизации:
+```
+```js
+// Этот шаблон будет приоритетнее остальных из-за wildcard,
+// даже не смотря на то, что он объявлен первым.
+block('*').content()(function() { return '#' + applyNext() + '#'; });
+block('b1').content()('ok');
+block('b2').content()('yes');
+```
+
+Результат шаблонизации BEMHTML:
+```html
 '<div class="b1">#ok#</div>' +
 '<div class="b2">#yes#</div>' +
 '<div class="b3">#ya#</div>'
@@ -119,7 +125,11 @@ applyCtx(bemjson, newctx)
 
 Конструкция `applyCtx` предназначена для модификации текущего фрагмента БЭМ-дерева `this.ctx` с вызовом процедуры применения шаблонов `apply()`.
 
-Пример:
+Пример BEMJSON:
+```js
+{ block: 'b1' }
+```
+
 ```js
 block('b1').content()(function() {
     return applyCtx({
@@ -133,8 +143,6 @@ block('b1').content()(function() {
 });
 block('b3').content()(function() { return this.wtf; })
 block('b2').elem('e').content()(function() { return this.wtf; })
-// BEMJSON:
-{ block: 'b1' }
 ```
 Результат шаблонизации:
 ```html
@@ -158,10 +166,12 @@ local(obj)(function() {
 
 Пример:
 
+BEMJSON: 
 ```js
-// BEMJSON: 
 { block: 'b1', elem: 'e' }
-// Шаблон:
+```
+Шаблон:
+```js
 block('b1').elem('e').content()(function() {
     var blockName = this.block;
     var res = local({ block: 'new' })(function() {
@@ -173,7 +183,10 @@ block('b1').elem('e').content()(function() {
     });
     return [ blockName, res ].join(', ');
 });
-// Результат шаблонизации: '<div class="b1__e">b1, new__e</div>'
+```
+Результат шаблонизации BEMHTML:
+```html
+<div class="b1__e">b1, new__e</div>
 ```
 
 По выходу из блока local все переменные, значения которых изменялись, приобретают те значения, которые в них хранились на момент входа в `local`.
