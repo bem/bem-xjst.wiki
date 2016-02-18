@@ -30,7 +30,7 @@
 ```js
 [
     { block: 'b1' },
-    { block: 'b2', counter: '15498653' },
+    { block: 'b2', mix: [{ block : 'b4' }], counter: '15498653' },
     { block: 'b3', counter: '15498653' }
 ]
 ```
@@ -40,9 +40,15 @@ block('*')
         return this.ctx.counter;
     })
     .mix()(function() {
-        return …
+        return { block : 'counter', js : { id : this.ctx.counter } }
     })
 ```
+
+Результат рендеринга HTM
+
+<div class="b1"></div>
+<div class="b2 counter b4 i-bem" data-bem='{"counter":{"id":"15498653"}}'></div>
+<div class="b3 counter i-bem" data-bem='{"counter":{"id":"15498653"}}'></div>
 
 Шаблон с подпредикатом на `*` будет приоритетнее, чем шаблон с конкретным именем в подпредикате. Это связано с оптимизацией производительности. На практике тяжело столкнутся с ситуациями, когда это имеет значение.
 
