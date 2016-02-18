@@ -6,7 +6,6 @@
   - [apply](#apply): вызвать указанный режим
   - [applyNext](#applynext): применить к узлу шаблоны с меньшим приоритетом, чем текущий
   - [applyCtx](#applyctx): применить шаблоны к произвольному BEMJSON-у
-  - [local](#local) (deprecated): для временного доопределения this в шаблоне и последующих операций
 
 ## Как работает runtime шаблонизатора
 
@@ -153,45 +152,6 @@ block('header').def()(function() {
 ```html
 <div class="layout header sticky"></div>
 ```
-
-
-### local
-```js
-local(obj)(function() {
-    // здесь obj доступен как this
-    return …
-})
-```
-Конструкция `local` используется для временного расширения this, доступного в теле шаблона, а также для последующих операций.
-
-Пример:
-
-BEMJSON: 
-```js
-{ block: 'b1', elem: 'e' }
-```
-Шаблон:
-```js
-block('b1').elem('e').content()(function() {
-    var blockName = this.block;
-    var res = local({ block: 'new' })(function() {
-        return [
-            this.block, // 'new'
-            '__',
-            this.elem // 'e'
-        ].join('')
-    });
-    return [ blockName, res ].join(', ');
-});
-```
-Результат шаблонизации BEMHTML:
-```html
-<div class="b1__e">b1, new__e</div>
-```
-
-По выходу из блока local все переменные, значения которых изменялись, приобретают те значения, которые в них хранились на момент входа в `local`.
-
-
 
 ***
 
