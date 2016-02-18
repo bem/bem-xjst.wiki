@@ -30,21 +30,16 @@
 ```js
 [
     { block: 'b1' },
-    { block: 'b2' },
+    { block: 'b2', counter: '15498653' },
     { block: 'b3', counter: '15498653' }
 ]
 ```
 ```js
-block(‘*’).match(function() {
-    return this.ctx.counter;
-}).mix()({ … })
-```
-
-Результат шаблонизации BEMHTML:
-```html
-'<div class="b1">#ok#</div>' +
-'<div class="b2">#yes#</div>' +
-'<div class="b3">#ya#</div>'
+block('*')
+    .match(function() {
+        return this.ctx.counter;
+    })
+    .mix()({ … })
 ```
 
 Шаблон с подпредикатом на `*` будет приоритетнее, чем шаблон с конкретным именем в подпредикате. Это связано с оптимизацией производительности. На практике тяжело столкнутся с ситуациями, когда это имеет значение.
