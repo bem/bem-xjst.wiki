@@ -31,15 +31,13 @@
 [
     { block: 'b1' },
     { block: 'b2' },
-    { block: 'b3', content: 'ya' }
+    { block: 'b3', counter: '15498653' }
 ]
 ```
 ```js
-// Этот шаблон будет приоритетнее остальных из-за wildcard,
-// даже не смотря на то, что он объявлен первым.
-block('*').content()(function() { return '#' + applyNext() + '#'; });
-block('b1').content()('ok');
-block('b2').content()('yes');
+block(‘*’).match(function() {
+    return this.ctx.counter;
+}).mix()({ … })
 ```
 
 Результат шаблонизации BEMHTML:
