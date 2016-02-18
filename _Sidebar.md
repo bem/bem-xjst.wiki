@@ -7,4 +7,4 @@
 1. [Шаблоны: cинтаксиc](https://github.com/bem/bem-xjst/wiki/templates-syntax)
 1. [Шаблоны: контекст](https://github.com/bem/bem-xjst/wiki/templates-context)
 1. [Runtime](https://github.com/bem/bem-xjst/wiki/runtime)
-1. [Примеры](https://github.com/bem/bem-xjst/wiki/examples)
+1. [FAQ](https://github.com/bem/bem-xjst/wiki/faq)
