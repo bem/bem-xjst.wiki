@@ -93,6 +93,14 @@ block('button')(
 opa test
 ```
 
+С помощью `apply` нельзя вызывать пользовательские режимы для других блоков. Пример:
+```js
+block('b2').mode('custom')('in b2'); // не будет вызван
+block('b1').mode('custom')('in b1'); // будет вызван вместо первого
+block('b1').content()(function() {
+    return apply('custom', { block: 'b2' });
+});
+```
 
 ### applyNext
 ```js
