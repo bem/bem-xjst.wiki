@@ -160,8 +160,6 @@ block('input')(
 <input id="uniq14554008891071" value="Иван" />
 ```
 
-### `this.extend()`
-
 ### Другие хелперы
 * `this.isArray({*} arg)` Проверяет, является ли `arg` массивом.
 * `this.isSimple({*} arg)` Проверяет, является ли `arg` примитивным JavaScript-типом.
