@@ -39,7 +39,7 @@ block('*')
     .match(function() {
         return this.ctx.counter;
     })
-    .mix()(fucntion () {
+    .mix()(function () {
         return …
     })
 ```
