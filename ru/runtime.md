@@ -67,17 +67,27 @@ apply(modename, assignObj)
 Применяется для вызова стандартного или пользовательского режима текущего узла. 
 
 Пример использования:
+BEMJSON:
 ```js
-block('b')(
+{ block: 'button' }
+```
+Шаблон:
+```js
+block('button')(
     mode('test')(function() {
-        return this.tmp
+        return this.foo + this.ctx.bar;
     }),
     def()(function() {
         return apply('test', {
-            tmp: 'opa'
+            tmp: 'opa',
+            'ctx.foo: 'bar'
         });
     })
 );
+```
+Результат шаблонизации BEMHTML:
+```html
+opa test
 ```
 
 **NB** Начиная с версии 4.x `apply` больше не полиморфный — вам следует явно указывать имя моды первым аргументом (например `default`). Так же с версии 4.x по соображениям производительности `apply` не будет вызывать пользовательские режимы для других блоков. Пример:
