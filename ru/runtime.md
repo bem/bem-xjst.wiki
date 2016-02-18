@@ -71,6 +71,7 @@ BEMJSON:
 ```js
 { block: 'button' }
 ```
+
 Шаблон:
 ```js
 block('button')(
@@ -80,11 +81,12 @@ block('button')(
     def()(function() {
         return apply('test', {
             tmp: 'opa',
-            'ctx.foo: 'bar'
+            'ctx.foo': 'bar'
         });
     })
 );
 ```
+
 Результат шаблонизации BEMHTML:
 ```html
 opa test
