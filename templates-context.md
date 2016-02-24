@@ -33,9 +33,9 @@
 Обратите внимание, что объекты `this.mods` и `this.elemMods` всегда присутствуют, поэтому проверки на их наличие в теле шаблона лишние:
 ```js
 block('page').match(function() {
-    // Неправильно:
+    // Избыточно:
     return this.mods && this.mods.type === 'index' && this.ctx.weather;
-    // Правильно:
+    // Достаточно:
     return this.mods.type === 'index' && this.ctx.weather;
 }).def()(function() { return … });
 ```
