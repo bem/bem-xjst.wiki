@@ -10,7 +10,7 @@
 * [block](#block)
 * [elem](#elem)
 * [mod](#mod)
-* [elemMod](#elemMod)
+* [elemMod](#elemmod)
 * [match](#match)
 
 ### block
