@@ -90,7 +90,7 @@ html = templates.apply(bemjson);
 
 ## Настройки
 
-### Pазделители в БЭМ-нейминге
+### Pазделители в именовании БЭМ-сущностей 
 
 ```js
 var bemxjst = require('bem-xjst');
