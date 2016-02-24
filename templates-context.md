@@ -77,7 +77,7 @@ block('link').attr()(function() {
  */
 this.xmlEscape(str)
 ```
-Возвращает переданную строку `str` с заэкранированными символами XML: `&`, `<`, `>`.
+Возвращает переданную строку `str` с заэкранированными символами XML: `&`, `<`, `>`. 
 
 #### attrEscape
 ```js
@@ -95,9 +95,9 @@ this.attrEscape(str)
  * @param {String} str
  * @returns {String}
  */
-this.attrEscape(str)
+this.jsAttrEscape(str)
 ```
-Возвращает переданную строку `str` с заэкранированными символами: `'` и `&`.
+Возвращает переданную строку `str` с заэкранированными символами: `'` и `&`. По умолчанию входные данные из поля `[js](https://github.com/bem/bem-xjst/wiki/data#js)` и данные из режима `[js](https://github.com/bem/bem-xjst/wiki/templates-syntax#js)` экранируются этой функцией.
 
 
 ### Хелперы определения позиции
