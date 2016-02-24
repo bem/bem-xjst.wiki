@@ -106,7 +106,8 @@ block('b1').content()(function() {
 ### applyNext
 ```js
 /**
- * @param {Object} [newctx] объект, ключи которого становятся полями контекста при выполнении шаблона
+ * @param {Object} [newctx] объект, ключи которого становятся полями 
+ *                          контекста при выполнении шаблона
  * @returns {*}
  */
 applyNext(newctx)
