@@ -82,6 +82,7 @@ templates.compile(function() {
 });
 
 html = templates.apply(bemjson); 
+// Теперь HTML-тег стал h2 вместо h1:
 // html: '<h2 class="header">Документация</h2>'
 ```
 
