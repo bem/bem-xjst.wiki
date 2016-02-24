@@ -238,7 +238,7 @@ block('a').js()(function() {
 
 Контекст, доступный в теле шаблона, может быть расширен пользователем.
 
-1. Либо функцией `oninit`, там же, где вы пишете шаблоны:
+При помощи функции `oninit`, там же, где вы пишете шаблоны:
 ```js
 var bemxjst = require('bem-xjst');
 
@@ -265,7 +265,7 @@ html будет содержать строку:
 <div class="b">Hello, username</div>
 ```
 
-2. Либо расширением прототипа BEMContext
+При помощи прототипа BEMContext:
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
