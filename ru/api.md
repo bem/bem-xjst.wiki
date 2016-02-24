@@ -95,7 +95,7 @@ html = templates.apply(bemjson);
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
-    // В этом примере мы не определяем пользовательских шаблонов.
+    // В этом примере мы не добавляем пользовательских шаблонов.
     // Для рендеринга HTML будет использовано поведение шаблонизатора по умолчанию.
     }, {
         // Настройка БЭМ-нейминга
@@ -129,9 +129,11 @@ var html = templates.apply(bemjson);
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
-// Расширение прототипа контекста пользовательским полем
-templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
-// Добавление шаблонов
+// Расширяем прототип контекста
+templates.BEMContext.prototype.hi = function(name) {
+    return 'Hello, ' + username;
+};
+// Добавляем шаблоны
 templates.compile(function() {
     block('b').content()(function() {
         return this.hi('templates');
@@ -141,7 +143,7 @@ templates.compile(function() {
 // Входные данные
 var bemjson = { block: 'b' };
 
-// Применение шаблонов
+// Применяем шаблоны
 var html = templates.apply(bemjson);
 ```
 
