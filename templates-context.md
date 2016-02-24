@@ -168,7 +168,10 @@ this.isLast()
 
 
 ### Генератор уникальных идентификаторов
+
 #### `this.generateId()`
+
+Генерирует id для текущего узла. 
 
 Пример использования:
 ```js
@@ -177,30 +180,31 @@ this.isLast()
 ```
 Шаблон
 ```js
-block('input')(
-    tag()(''),
-    content()(function() {
-        return [
-            {
-                tag: 'label',
-                attrs: { for: this.generateId() },
-                content: this.ctx.label
-            },
-            {
-                tag: 'input',
-                attrs: {
-                    id: this.generateId(), 
-                    value: this.ctx.value
-                }
+block('input').content()(function() {
+    var id = this.generateId();
+
+    return [
+        {
+            tag: 'label',
+            attrs: { for: id },
+            content: this.ctx.label
+        },
+        {
+            tag: 'input',
+            attrs: {
+                id: id, 
+                value: this.ctx.value
             }
-        ];
-    })
-);
+        }
+    ];
+});
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<label for="uniq14554008891071">Имя</label>
-<input id="uniq14554008891071" value="Иван" />
+<div class="input">
+    <label for="uniq14563433829878">Имя</label>
+    <input id="uniq14563433829878" value="Иван" />
+</div>
 ```
 
 ### Другие хелперы
