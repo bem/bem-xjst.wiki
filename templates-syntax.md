@@ -222,7 +222,14 @@ block('b').content()('test');
 {Function|Boolean|Object} Либо флаг, указывающий, имеет ли данный блок клиентский JavaScript. Либо хэш, содержащий параметры JavaScript (подразумевается, что данный блок имеет клиентский JavaScript).
 
 #### `mix`
-{Function|Array|Object} Список БЭМ-сущностей, которые необходимо примешать к данному узлу.
+{Function|Array|Object[]} Список БЭМ-сущностей, которые необходимо примешать к данному узлу.
+```
+block('link').mix()({ block: 'mixed' });
+block('button').mix()([ { block: 'mixed' }, { block: 'control' } ]);
+block('header').mix()(function() {
+    return { block: 'mixed' };
+});
+```
 
 #### `tag`
 {Function|String} имя тега. По умолчанию `div`. Если передать пустую строку, то для данного узла будет пропущена генерация выходного тега и всех HTML-атрибутов.
