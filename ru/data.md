@@ -169,7 +169,7 @@
 
 ### attrs
 
-`{Object}` хеш HTML-атрибутов. Все значения будут экранированы. Пример:
+`{Object}` хеш HTML-атрибутов. Значения атрибутов [будут экранированны функцией attrEscape](https://github.com/bem/bem-xjst/wiki/templates-context#attrescape). Пример:
 ```js
 // BEMJSON
 {
