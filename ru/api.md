@@ -28,7 +28,7 @@ var bemjson = { block: 'quote', content: 'Пришел, увидел, отшаб
 var html = templates.apply(bemjson);
 ```
 
-В резульате `html` будет содержать строку:
+В результате `html` будет содержать строку:
 ```html
 <q class="quote">Пришел, увидел, отшаблонизировал.</q>
 ```
@@ -118,7 +118,9 @@ var html = templates.apply(bemjson);
 ```
 В результате `html` будет содержать строку:
 ```html
-<div class="page page_theme_gray"><div class="page__head page__head_type_short"></div></div>
+<div class="page page_theme_gray">
+    <div class="page__head page__head_type_short"></div>
+</div>
 ```
 Подробнее про [cоглашение по именованию](https://ru.bem.info/method/naming-convention/) на bem.info.
 
