@@ -362,4 +362,8 @@ block('control')(
 </div>
 ```
 
+## BEMTREE
+
+Движном BEMTREE используются только режимы def() и content().
+
 Читать далее: [что доступно в теле шаблона?](https://github.com/bem/bem-xjst/wiki/templates-context)
