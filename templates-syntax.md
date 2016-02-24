@@ -170,14 +170,14 @@ block('*').match(function() { return false; })(
 
 Для входных данных:
 ```js
-{ block: 'link', href: 'https://yandex.ru', content: 'Яндекс' }
+{ block: 'link', url: 'https://yandex.ru', content: 'Яндекс' }
 ```
 И шаблона:
 ```js
 block('link')(
     tag()('a'),
     attrs()(function() {
-        return { href: this.ctx.href };
+        return { href: this.ctx.url };
     })
 );
 ```
