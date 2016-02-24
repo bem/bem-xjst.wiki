@@ -353,7 +353,8 @@ block('control')(
 ```html
 <div class="control">
     <label class="control__label" for="username-control"></label>
-    <input class="control__input" name="username" value="miripiruni" id="username-control" />
+    <input class="control__input" name="username" 
+        value="miripiruni" id="username-control" />
 </div>
 ```
 
