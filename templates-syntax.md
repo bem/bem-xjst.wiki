@@ -173,7 +173,7 @@ block('*').match(function() { return false; })(
 { block: 'yalink', href: 'https://yandex.ru' }
 ```
 И шаблона:
-```
+```js
 block('yalink')(
     tag()('a'),
     attrs()(function() {
