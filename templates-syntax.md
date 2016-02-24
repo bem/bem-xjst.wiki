@@ -312,7 +312,7 @@ block('quote').wrap()(function() {
 });
 ```
 Результат шаблонизации BEMHTML:
-```
+```html
 <div class="quote-wrap">
     <q class="quote">
         <div class="quote-wrap">
