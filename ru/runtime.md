@@ -59,7 +59,8 @@ block('*')
 ```js
 /**
  * @params {String} modename название режима
- * @params {Object} [assignObj] объект, поля которого будут доступны в this в теле шаблона
+ * @params {Object} [assignObj] объект, поля которого будут доступны 
+ *                              в this в теле шаблона
  * @returns {*} Возвращает результат работы режима
  */
 apply(modename, assignObj)
