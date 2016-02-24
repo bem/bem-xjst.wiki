@@ -42,28 +42,27 @@ block('page').match(function() {
 
 
 ## Текущий узел BEMJSON 
-В поле `this.ctx` доступен текущий узел BEMJSON и его потомки без модификаций.
+В поле `this.ctx` доступен текущий узел BEMJSON.
+
+Пример:
+```js
+{
+    block: 'company',
+    name: 'yandex'
+}
+```
 
 ```js
-block('b').content()(function() {
-    var ctx = this.ctx;
-    return [
-        ctx.specialField,
-        ctx.content[0].block,
-        ctx.content[1],
-    ].join(', ');
+block('link').attr()(function() {
+    return {
+        id: this.ctx.url,
+        name: this.ctx.url 
+    }
 });
-
-// Применяем шаблоны
-console.log(templates.apply({
-    block: 'b1',
-    specialField: 'test',
-    content: [ {block: 'b2'}, 'the end' ]
-}));
 ```
 Результат шаблонизации BEMHTML:
 ```html
-test, b2, the end
+<div class="company" id="yandex" name="yandex"></div>
 ```
 
 
