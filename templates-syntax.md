@@ -257,7 +257,7 @@ HTML-тег. `false` или `''` укажет движку BEMHTML пропус�
  */
 attrs()(value)
 ``` 
-Хеш с HTML-атрибутами. Значения атрибутов будут экранированы.
+Хеш с HTML-атрибутами. Значения атрибутов [будут экранированны функцией attrEscape](https://github.com/bem/bem-xjst/wiki/templates-context#attrescape).
 
 
 #### `content`
