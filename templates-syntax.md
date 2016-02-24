@@ -37,6 +37,22 @@ mod(modName, modVal)
 ```
 Проверка значения модификатора блока.
 
+На узел, в котором описан блок с модификатором будут матчится шаблоны и на этот блок и шаблоны на этот блок с подходящими модификаторами:
+Пример:
+```js
+{ block: 'page', mods { type: 'index' } }
+```
+Шаблоны:
+```js
+block('page').tag()('body');
+block('page').mod('type', 'index').mix()({ block: 'mixed' });
+```
+Оба шаблона будут применены. Результат будет:
+```html
+<body class="page page_type_index mixed"></body>
+```
+
+
 ### elemMod
 ```js
 /**
