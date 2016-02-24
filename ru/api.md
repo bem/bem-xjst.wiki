@@ -124,7 +124,7 @@ var html = templates.apply(bemjson);
 ```
 Подробнее про [cоглашение по именованию](https://ru.bem.info/method/naming-convention/) на bem.info.
 
-### `BEMContext`
+### Расширение `BEMContext`
 
 ```js
 var bemxjst = require('bem-xjst');
