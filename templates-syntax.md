@@ -200,12 +200,12 @@ block('b').content()('test');
 ### Описание стандартных мод
 
 * [def](#def)
-* [attrs](#attrs)
-* [bem](#bem)
-* [cls](#cls)
 * [content](#content)
+* [bem](#bem)
 * [js](#js)
 * [mix](#mix)
+* [attrs](#attrs)
+* [cls](#cls)
 * [tag](#tag)
 * [once](#once)
 * [replace](#replace)
