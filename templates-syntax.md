@@ -170,21 +170,20 @@ block('*').match(function() { return false; })(
 
 Для входных данных:
 ```js
-{ block: 'yalink', href: 'https://yandex.ru' }
+{ block: 'link', href: 'https://yandex.ru', content: 'Яндекс' }
 ```
 И шаблона:
 ```js
-block('yalink')(
+block('link')(
     tag()('a'),
     attrs()(function() {
         return { href: this.ctx.href };
-    }),
-    content()('Яндекс')
+    })
 );
 ```
 Результат шаблонизации будет: 
 ```html
-<a href="https://yandex.ru">Яндекс</a>'
+<a class="link" href="https://yandex.ru">Яндекс</a>'
 ```
 
 Обратите внимание, что `tag()`, `attrs()` и все другие моды возвращают функцию, в которую нужно передать анонимную-функцию генератор или литерал. Нельзя передавать аргументы в саму функцию моды.
