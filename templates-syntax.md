@@ -222,13 +222,19 @@ block('b').content()('test');
 {Function|Boolean|Object} Либо флаг, указывающий, имеет ли данный блок клиентский JavaScript. Либо хэш, содержащий параметры JavaScript (подразумевается, что данный блок имеет клиентский JavaScript).
 
 #### `mix`
-{Function|Array|Object[]} Список БЭМ-сущностей, которые необходимо примешать к данному узлу.
+```js
+/**
+ * @param {function|Array|Object[]} mixed
+ */
+mix()(mixed)
+```
+Список БЭМ-сущностей, которые необходимо примешать к данному узлу.
+
+Пример использования:
 ```
 block('link').mix()({ block: 'mixed' });
 block('button').mix()([ { block: 'mixed' }, { block: 'control' } ]);
-block('header').mix()(function() {
-    return { block: 'mixed' };
-});
+block('header').mix()(function() { return { block: 'mixed' }; });
 ```
 
 #### `tag`
