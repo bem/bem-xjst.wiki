@@ -359,16 +359,16 @@ aaa
 Для подмены текущего узла (сматчились на узел, а рендерим произвольную сущность). Пример:
 ```js
 // BEMJSON
-{ block: 'b1' }
+{ block: 'resource' }
 ```
 Шаблоны:
 ```js
-block('b2').content()('replaced');
-block('b1').replace()({ block: 'b2' });
+block('link').tag()('a');
+block('resource').replace()({ block: 'link' });
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<div class="b2">replaced</div>
+<a class="link"></a>
 ```
 
 #### `wrap`
