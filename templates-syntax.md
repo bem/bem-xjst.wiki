@@ -382,31 +382,22 @@ block('resource').replace()({ block: 'link' });
 // BEMJSON
 {
     block: 'quote',
-    tag: 'q',
-    content: {
-        block: 'quote',
-        tag: 'q',
-        content: 'Docendo discimus'
-    }
+    content: 'Docendo discimus'
 }
 ```
 Шаблон:
 ```js
 block('quote').wrap()(function() {
     return {
-        block: 'quote-wrap',
+        block: 'wrap',
         content: this.ctx
     };
 });
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<div class="quote-wrap">
-    <q class="quote">
-        <div class="quote-wrap">
-            <q class="quote">Docendo discimus</q>
-        </div>
-    </q>
+<div class="wrap">
+    <div class="quote">Docendo discimus</div>
 </div>
 ```
 
