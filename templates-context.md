@@ -203,7 +203,9 @@ var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile(function() {
     // Внимание: oninit сработает только при первой компиляции шаблонов.
     oninit(function(exports, shared) {
-        shared.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
+        shared.BEMContext.prototype.hi = function(name) {
+            return 'Hello, ' + username;
+        };
     });
 
     block('b').content()(function() {
