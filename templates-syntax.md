@@ -364,6 +364,6 @@ block('control')(
 
 ## BEMTREE
 
-Движком BEMTREE используются только режимы def() и content().
+Движком BEMTREE используются только пользовательские режимы, а так же [def](#def), [content](#content). Остальные режимы описанные в документации выше применимы только к BEMHTML.
 
 Читать далее: [что доступно в теле шаблона?](https://github.com/bem/bem-xjst/wiki/templates-context)
