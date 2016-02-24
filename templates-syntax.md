@@ -24,7 +24,7 @@ block(name)
 
 Каждый шаблон должен содержать подпредикат имени блока, иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`.
 
-Пример. Предикат блока `link`:
+Пример. Подпредикат блока `link`:
 ```js
 block('link')
 ```
