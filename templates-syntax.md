@@ -22,7 +22,7 @@ block(name)
 ```
 В качестве blockName можно использовать [`'*'`](https://github.com/bem/bem-xjst/wiki/runtime#wildcard-%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD%D1%8B).
 
-Каждый шаблон должен содержать подпредикат имени блока иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`.
+Каждый шаблон должен содержать подпредикат имени блока, иначе шаблонизатор бросит ошибку: `BEMHTML error: block('…') not found in one of the templates`.
 
 ### elem
 ```js
