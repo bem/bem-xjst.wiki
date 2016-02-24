@@ -221,20 +221,16 @@ BEMJSON:
 ```
 Шаблон:
 ```js
-block('a').content()(function() {
-    var res = this.reapply({block: 'b', mods: { m: 'v' } });
-    return [
-        typeof res,
-        res
-    ];
+block('a').js()(function() {
+    return {
+        template: this.reapply({block: 'b', mods: { m: 'v' } })
+    };
 });
 ```
 Результат шаблонизации BEMHTML:
 ```html
-<div class="a">
-    string
-    <div class="b b_m_v"></div>
-</div>
+<div class="a i-bem" data-bem='{
+    "a":{"template":"<div class=\"b b_m_v\"></div>"}}'></div>
 ```
 
 
