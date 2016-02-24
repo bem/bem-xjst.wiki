@@ -292,7 +292,7 @@ block('header').mix()(function() { return { block: 'mixed' }; });
  */
 js()(value)
 ``` 
-JS-параметры. Если значение не falsy, то миксует `i-bem` и добавляет содержимое в JS-параметры. [Подробнее про i-bem и JS-параметры](https://ru.bem.info/technology/i-bem/v2/i-bem-js-params/#Синтаксис-передачи-параметров).
+JS-параметры. Если значение не falsy, то миксует `i-bem` и добавляет содержимое в JS-параметры. [Подробнее про i-bem и JS-параметры](https://ru.bem.info/technology/i-bem/v2/i-bem-js-params/#Синтаксис-передачи-параметров). Данные [будут экранированны функцией jsAttrEscape](https://github.com/bem/bem-xjst/wiki/templates-context#jsattrescape).
 
 
 #### `bem`
