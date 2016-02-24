@@ -11,7 +11,7 @@
 
 ## Выбор движка, компиляция и применение шаблонов
 
-### Движок BEMHTML:
+### Движок BEMHTML
 ```js
 var bemxjst = require('bem-xjst');
 var bemhtml = bemxjst.bemhtml;
@@ -33,7 +33,7 @@ var html = templates.apply(bemjson);
 <q class="quote">Пришел, увидел, отшаблонизировал.</q>
 ```
 
-### Движок BEMTREE:
+### Движок BEMTREE
 ```js
 var bemxjst = require('bem-xjst');
 var bemtree = bemxjst.bemtree;
