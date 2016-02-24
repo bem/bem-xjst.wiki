@@ -205,7 +205,7 @@
 
 ### tag
 
-`{Boolean|String}` HTML-тег. `false` или `''` укажет движку BEMHTML пропустить этап генерации HTML-тега.
+`{Boolean|String}` HTML-тег. `false` или `''` укажет движку BEMHTML пропустить этап генерации HTML-тега. По умолчанию `div`.
 
 ```js
 // BEMJSON
