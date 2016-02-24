@@ -216,13 +216,13 @@ block('link')(
 ### Описание стандартных режимов
 
 * [def](#def)
-* [content](#content)
-* [bem](#bem)
-* [js](#js)
-* [mix](#mix)
-* [attrs](#attrs)
-* [cls](#cls)
 * [tag](#tag)
+* [attrs](#attrs)
+* [content](#content)
+* [mix](#mix)
+* [js](#js)
+* [bem](#bem)
+* [cls](#cls)
 * [once](#once)
 * [replace](#replace)
 * [wrap](#wrap)
@@ -240,6 +240,26 @@ def()(value)
 
 Режим является особым и не стоит использовать его без особой надобности. Пользовательский шаблон переопределяющий `def` отключает вызовы остальных режимов по умолчанию.
 
+#### `tag`
+```js
+/**
+ * @param {Function|String} name
+ */
+tag()(name)
+```
+HTML-тег. `false` или `''` укажет движку BEMHTML пропустить этап генерации HTML-тега. По умолчанию `div`.
+
+
+#### `attrs`
+```js
+/**
+ * @param {function|Object} value
+ */
+attrs()(value)
+``` 
+Хеш с HTML-атрибутами. Значения атрибутов будут экранированы.
+
+
 #### `content`
 ```js
 /**
@@ -248,6 +268,31 @@ def()(value)
 content()(value)
 ``` 
 Дочерние узлы. По умолчанию будет взято из поля content текущего узла BEMJSON.
+
+#### `mix`
+```js
+/**
+ * @param {function|Object|Object[]} mixed
+ */
+mix()(mixed)
+```
+БЭМ-сущности, которые нужно [примиксовать](https://ru.bem.info/method/key-concepts/#Микс) к текущей.
+
+Пример использования:
+```
+block('link').mix()({ block: 'mixed' });
+block('button').mix()([ { block: 'mixed' }, { block: 'control' } ]);
+block('header').mix()(function() { return { block: 'mixed' }; });
+```
+
+#### `js`
+```js
+/**
+ * @param {function|Boolean|Object} value
+ */
+js()(value)
+``` 
+JS-параметры. Если значение не falsy, то миксует `i-bem` и добавляет содержимое в JS-параметры. [Подробнее про i-bem и JS-параметры](https://ru.bem.info/technology/i-bem/v2/i-bem-js-params/#Синтаксис-передачи-параметров).
 
 
 #### `bem`
@@ -259,41 +304,6 @@ bem()(value)
 ``` 
 Указывает шаблонизатору нужно ли добавлять классы и js-параметры для самой БЭМ-сущности и её миксов. По умолчанию `true`.
 
-
-#### `js`
-```js
-/**
- * @param {function|Boolean|Object} value
- */
-js()(value)
-``` 
-Либо флаг, указывающий, имеет ли данный блок клиентский JavaScript. Либо хэш, содержащий параметры JavaScript (подразумевается, что данный блок имеет клиентский JavaScript).
-
-#### `mix`
-```js
-/**
- * @param {function|Array|Object[]} mixed
- */
-mix()(mixed)
-```
-Список БЭМ-сущностей, которые необходимо примешать к данному узлу.
-
-Пример использования:
-```
-block('link').mix()({ block: 'mixed' });
-block('button').mix()([ { block: 'mixed' }, { block: 'control' } ]);
-block('header').mix()(function() { return { block: 'mixed' }; });
-```
-
-#### `attrs`
-```js
-/**
- * @param {function|Object} value
- */
-attrs()(value)
-``` 
-Хеш с HTML-атрибутами. Значения атрибутов будут экранированы.
-
 #### `cls`
 ```js
 /**
@@ -303,14 +313,6 @@ cls()(value)
 ``` 
 Добавить произвольный HTML-класс не относящийся к предметной области БЭМ.
 
-#### `tag`
-```js
-/**
- * @param {Function|String} name
- */
-tag()(name)
-```
-HTML-тега. По умолчанию `div`. Если передать пустую строку, то для данного узла будет пропущена генерация выходного тега и всех HTML-атрибутов.
 
 ### Режимы-хелперы
 
