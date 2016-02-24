@@ -54,7 +54,7 @@ block('b').content()(function() {
     ].join(', ');
 });
 
-// Применение шаблонов
+// Применяем шаблоны
 console.log(templates.apply({
     block: 'b1',
     specialField: 'test',
@@ -215,7 +215,7 @@ var templates = bemxjst.bemhtml.compile(function() {
 
 var bemjson = { block: 'b' };
 
-// Применение шаблонов
+// Применяем шаблоны
 var html = templates.apply(bemjson);
 ```
 html будет содержать строку:
@@ -227,19 +227,21 @@ html будет содержать строку:
 ```js
 var bemxjst = require('bem-xjst');
 var templates = bemxjst.bemhtml.compile('');
-// Расширение прототипа контекста пользовательским полем.
-templates.BEMContext.prototype.hi = function(name) { return 'Hello, ' + username };
-// Добавление шаблонов
+// Расширяем прототип контекста
+templates.BEMContext.prototype.hi = function(name) {
+    return 'Hello, ' + username;
+};
+// Добавляем шаблоны
 templates.compile(function() {
     block('b').content()(function() {
         return this.hi('templates');
     });
 });
 var bemjson = { block: 'b' };
-// Применение шаблонов
+// Применяем шаблоны
 var html = templates.apply(bemjson));
 ```
-`html` будет содержать строку:
+В результате `html` будет содержать строку:
 ```html
 <div class="b">Hello, templates</div>
 ```
