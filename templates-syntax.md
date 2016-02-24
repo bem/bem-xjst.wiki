@@ -317,7 +317,7 @@ cls()(value)
 ### Режимы-хелперы
 
 #### `once`
-Для одноразового применения шаблонов. Если шаблон выполнился один раз, то он больше не будет вызван в рамках одного вызова apply(). Пример:
+Для одноразового применения шаблонов. Если шаблон выполнился один раз, то он больше не будет вызван в рамках одного вызова [apply](https://github.com/bem/bem-xjst/wiki/runtime#apply). Пример:
 
 ```js
 // BEMJSON
@@ -440,6 +440,8 @@ block('control')(
         value="miripiruni" id="username-control" />
 </div>
 ```
+
+Подробнее про [apply()](https://github.com/bem/bem-xjst/wiki/runtime#apply).
 
 ## BEMTREE
 
