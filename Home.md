@@ -1,5 +1,5 @@
 ## Documentation
- * [Russian](https://github.com/bem/bem-xjst/master/blob/docs/ru/1-about.md)
+ * [Russian](https://github.com/bem/bem-xjst/blob/master/docs/ru/1-about.md)
 
 
 ## Changelogs and migration guides
