@@ -13,6 +13,7 @@ Contents:
 - [`once()` helper to apply template just once](#user-content-once-helper-to-apply-template-just-once)
 - [`wrap()` helper for wrapping](#user-content-wrap-helper-for-wrapping)
 - [`replace()` helper for replacing](#user-content-replace-helper-for-replacing)
+- [tag behaviour changed](#tag)
 
 
 ## return values
@@ -289,3 +290,26 @@ block('b1').replace()(function() {
   return { block: 'replacer' };
 });
 ```
+
+## `tag` behaviour
+
+In bemhtml 1.x `tag` in templates have more priority than `tag` in BEMJSON. In bemhtml 4.x is the opposite.
+
+==bem-xjst 1.x==
+Template:
+``` 
+block b1 {
+   tag: 'a’
+}
+```
+BEMJSON:
+```js
+{ block: ‘b1’, tag: ‘b’ }
+```
+Result:
+```html
+<a class=“b1”></a>
+```
+
+bem-xjst 4.x result
+http://bem.github.io/bem-xjst/?bemhtml=block(%27b1%27).tag()(%27b%27)%3B&bemjson=(%7B%20block%3A%20%27b1%27%2C%20tag%3A%20%27a%27%20%7D)
