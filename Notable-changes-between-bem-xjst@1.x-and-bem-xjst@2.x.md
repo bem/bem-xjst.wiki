@@ -13,7 +13,7 @@ Contents:
 - [`once()` helper to apply template just once](#user-content-once-helper-to-apply-template-just-once)
 - [`wrap()` helper for wrapping](#user-content-wrap-helper-for-wrapping)
 - [`replace()` helper for replacing](#user-content-replace-helper-for-replacing)
-- [tag behaviour changed](#tag)
+- [tag behaviour changed](#tag-behaviour)
 
 
 ## return values
