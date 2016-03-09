@@ -4,10 +4,10 @@ If you have 1.x templates there is a way to convert old templates to JS syntax: 
 
 # Major differences 1.x…2.x
 
-— no more compilation results in much faster build time
-— possibility to add templates in runtime
-— execution performance increased
-— node.js API changes as well.
+* no more templates compilation (and as result much faster build time)
+* possibility to add templates in runtime
+* execution performance increased
+* node.js API changes as well
 
 
 # New responsibility and changes
