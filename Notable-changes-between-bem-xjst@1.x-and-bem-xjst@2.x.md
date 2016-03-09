@@ -4,11 +4,42 @@ If you have 1.x templates there is a way to convert old templates to JS syntax: 
 
 # Major differences 1.x…2.x
 
-* no more templates compilation (and as result much faster build time)
-* possibility to add templates in runtime
-* execution performance increased
-* node.js API changes as well
+From version 2.x there is no more templates compilation (and as result much faster build time). Also rxecution performance increased.
 
+## node.js API changed
+
+```js
+var bem = require('bem-xjst');
+var template = bem.compile('... your source code ...');
+
+template.apply(/* ... your input data here ... */);
+
+// Or even better:
+template = bem.compile(function() {
+  block('b1').content()('yay');
+});
+template.apply({ block: 'b1' });
+```
+
+## possibility to add templates in runtime
+
+```js
+var bem = require('bem-xjst');
+var template = bem.compile(function() {
+  block('main').tag()('body');
+});
+
+var html = template.apply({ block: 'main' });
+// html = '<body class="page"></body>'
+
+// Add more templates:
+template = bem.compile(function() {
+  block('main').tag()('article');
+});
+
+html = template.apply({ block: 'main' });
+// html = '<article class="page"></article>'
+```
 
 # New responsibility and changes
 
