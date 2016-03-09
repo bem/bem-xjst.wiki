@@ -1,3 +1,17 @@
+# Templates converter
+
+If you have 1.x templates there is a way to convert old templates to JS syntax: https://github.com/bem/bem-templates-converter
+
+# Major differences 1.x…2.x
+
+— no more compilation results in much faster build time
+— possibility to add templates in runtime
+— execution performance increased
+— node.js API changes as well.
+
+
+# New responsibility and changes
+
 With new compiler came new responsibility, the following breaking (or just surprising) changes were made.
 
 Contents:
