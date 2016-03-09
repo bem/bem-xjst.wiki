@@ -9,8 +9,8 @@ From version 2.x there is no more templates compilation (and as result much fast
 ## API changed
 
 ```js
-var bem = require('bem-xjst');
-var template = bem.compile('... your source code ...');
+var bemjxst = require('bem-xjst');
+var template = bemjxst.compile('... your source code ...');
 
 template.apply(/* ... your input data here ... */);
 
@@ -24,8 +24,8 @@ template.apply({ block: 'b1' });
 ## Possibility to add templates in runtime
 
 ```js
-var bem = require('bem-xjst');
-var template = bem.compile(function() {
+var bemjxst = require('bem-xjst');
+var template = bemjxst.compile(function() {
   block('main').tag()('body');
 });
 
