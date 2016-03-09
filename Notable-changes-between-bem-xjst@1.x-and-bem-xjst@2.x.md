@@ -6,7 +6,7 @@ If you have 1.x templates there is a way to convert old templates to JS syntax: 
 
 From version 2.x there is no more templates compilation (and as result much faster build time). Also rxecution performance increased.
 
-## node.js API changed
+## API changed
 
 ```js
 var bem = require('bem-xjst');
@@ -21,7 +21,7 @@ template = bem.compile(function() {
 template.apply({ block: 'b1' });
 ```
 
-## possibility to add templates in runtime
+## Possibility to add templates in runtime
 
 ```js
 var bem = require('bem-xjst');
