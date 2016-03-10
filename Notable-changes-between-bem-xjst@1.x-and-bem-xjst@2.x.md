@@ -30,13 +30,13 @@ find *.blocks -name '*.bemhtml' -type f -delete
 
 # Major differences 1.x…2.x
 
-From version 2.x there is no more templates compilation (and as result much faster build time). Also rxecution performance increased.
+Since `2.x` version there is no more templates compilation (and as a result much faster build time). Also execution performance increased.
 
 ## API changed
 
 ```js
-var bemjxst = require('bem-xjst');
-var template = bemjxst.compile('... your source code ...');
+var bemxjst = require('bem-xjst');
+var template = bemxjst.compile('... your source code ...');
 
 template.apply(/* ... your input data here ... */);
 
@@ -50,8 +50,8 @@ template.apply({ block: 'b1' });
 ## Possibility to add templates in runtime
 
 ```js
-var bemjxst = require('bem-xjst');
-var template = bemjxst.compile(function() {
+var bemxjst = require('bem-xjst');
+var template = bemxjst.compile(function() {
   block('main').tag()('body');
 });
 
@@ -89,7 +89,7 @@ Contents:
 
 ## return values
 
-Default (`def()`) mode of templates MUST return a string now. This string will represent the result of the template execution and will be added to the final HTML output.
+Default (`def()`) mode of templates MUST return a string now. This string will represent the result of template execution and will be added to the final HTML output.
 
 ```js
 block('b1').def()(function() {
@@ -99,7 +99,7 @@ block('b1').def()(function() {
 
 ## `this._` no more
 
-All helpers have finally migrated to the `this` from `this._`. From now on `this._` will be `undefined`.
+All helpers have finally migrated to `this` from `this._`. From now on `this._` will be `undefined`.
 
 ```js
 block('b1').content()(function() {
@@ -155,7 +155,7 @@ block('b1')(
 
 **INVALID:**
 ```js
-match(function() { return this.my.custom.match }).tag()('a');
+match(function() { return this.my.custom.match; }).tag()('a');
 ```
 
 ## `this._str` is gone
@@ -167,7 +167,7 @@ oninit(function(exports) {
   var proto = exports.BEMContext.prototype;
 
   proto._flush = function _flush(string) {
-    // Send chunk directly to client
+    // Send chunk directly to a client
     // NOTE: This is just an example, no actual socket implementation
     // is provided by bem-xjst
     socket.send(string);
@@ -180,14 +180,14 @@ oninit(function(exports) {
 });
 ```
 
-Blocks with overridden `def()` mode, will be flushed in a single chunk (including their contents), unless `.def().xjstOptions({ flush: true })` is used as a predicate.
+Blocks with overridden `def()` mode will be flushed in a single chunk (including their contents), unless `.def().xjstOptions({ flush: true })` is used as a predicate.
 
-Еxample of element that forces flushing to stream:
+Еxample of an element that forces flushing to stream:
 ```js
 oninit(function(exports, shared) {
   var proto = shared.BEMContext.prototype;
 
-  proto.flush = function(){
+  proto.flush = function() {
     return _buf.splice(0).join('');
   };
   
@@ -205,7 +205,7 @@ block('page').elem('flusher').def()(function(){ return this.flush(); });
 See: https://github.com/bem/bem-xjst/blob/678e33e19d2dc4289aee4f65ef80eeb393f7b4d9/test/runtime-test.js#L396-L434
 ## `elemMatch()` and `this.elem` changes
 
-Atm `elemMatch()` can be used after `.elem()` only since you can't test `this.elem` outside of `.elem()`.
+ATM `elemMatch()` can be used after `.elem()` only since you can't test `this.elem` outside of `.elem()`.
 
 `.elemMatch(F)` later will be a synonym to `.elem('*').match(F)` or a similar thing. See also [#135](https://github.com/bem/bem-xjst/issues/135).
 
@@ -223,7 +223,7 @@ block('b1').content()(function() {
 
 Also there is no more polymorphism in `apply()` and you should always explicitly pass a first argument, e.g. `'default'`.
 
-## `applyNext()` don't use guard-flags to prevent executing template in nested 
+## `applyNext()` don't use guard flags to prevent executing nested template
 
 Every template now applies to the each block of the same name in nested tree when called in `applyNext()`.
 
@@ -237,7 +237,7 @@ block('b1').content()(function() {
 });
 ```
 
-And json:
+And BEMJSON:
 ```js
 { block: 'b1', content: { block: 'b1' } }
 ```
@@ -254,7 +254,7 @@ Instead of:
 
 ## Static objects shortcuts in mix, content, etc.
 
-Because new templates were not compiled variables will share references to the same objects and that can look like a memory leak.
+Because new templates are not compiled, variables will share references to the same objects and that can look like a memory leak.
 
 Just switch to function generator if you're not sure how somebody will redefine it.
 
@@ -321,9 +321,11 @@ block('b1').once().def()(function() {
 });
 ```
 
+`once()` will be removed in later versions of `bem-xjst`.
+
 ## `wrap()` helper for wrapping
 
-Literally, it sets guard-flag into `this.ctx`, and applying context.
+Literally, it sets guard flag into `this.ctx` and applies context.
 Sugar for `def()` and `applyCtx()`.
 
 Code like:
@@ -333,7 +335,7 @@ block('b1').def()(function() {
 });
 ```
 
-should now be rewritten to:
+can now be rewritten to:
 ```js
 block('b1').match(function() { return !this.ctx._guard; }).def()(function() {
     this.ctx._guard = true;
@@ -364,7 +366,7 @@ block('b1').replace()(function() {
 
 ## `tag` behaviour
 
-In bemhtml 1.x `tag` in templates have more priority than `tag` in BEMJSON. In bemhtml 4.x is the opposite. NOTE: Yes, we know this bug and [we already fix it in 6.x](https://github.com/bem/bem-xjst/releases/tag/v6.0.0).
+In BEMHTML 1.x `tag` in templates has more priority than `tag` in BEMJSON. In bemhtml 4.x is the opposite. NOTE: Yes, we know this is a bug and [we already fixed it in 6.x](https://github.com/bem/bem-xjst/releases/tag/v6.0.0).
 
 bem-xjst 1.x template:
 ``` 
