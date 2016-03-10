@@ -355,5 +355,13 @@ Result:
 <a class=“b1”></a>
 ```
 
-bem-xjst 4.x result
+bem-xjst 4.x template:
+```js
+block('b1').tag()('a');
+```
+
+bem-xjst 4.x result:
+```html
+<b class="b1"></b>
+```
 http://bem.github.io/bem-xjst/?bemhtml=block(%27b1%27).tag()(%27b%27)%3B&bemjson=(%7B%20block%3A%20%27b1%27%2C%20tag%3A%20%27a%27%20%7D)
