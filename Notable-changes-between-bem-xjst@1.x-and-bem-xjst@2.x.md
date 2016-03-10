@@ -338,7 +338,7 @@ block('b1').replace()(function() {
 
 ## `tag` behaviour
 
-In bemhtml 1.x `tag` in templates have more priority than `tag` in BEMJSON. In bemhtml 4.x is the opposite. NOTE: Yes, we know about it’s but and [we already fix it in 6.x](https://github.com/bem/bem-xjst/releases/tag/v6.0.0).
+In bemhtml 1.x `tag` in templates have more priority than `tag` in BEMJSON. In bemhtml 4.x is the opposite. NOTE: Yes, we know this bug and [we already fix it in 6.x](https://github.com/bem/bem-xjst/releases/tag/v6.0.0).
 
 bem-xjst 1.x template:
 ``` 
