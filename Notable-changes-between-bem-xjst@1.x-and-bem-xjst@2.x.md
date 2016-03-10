@@ -2,6 +2,32 @@
 
 If you have 1.x templates there is a way to convert old templates to JS syntax: https://github.com/bem/bem-templates-converter
 
+
+Install package:
+```bash
+npm install -g bemhtml-syntax
+```
+
+Convert old templates:
+
+```bash
+bemhtml-syntax --format bemhtml -Qr -i path/to/block.bemhtml -o path/to/block.bemhtml.js
+```
+
+To convert all templates at once and format the code according to your coding style (using jscs), use the command:
+
+```bash
+find *.blocks -name '*.bemhtml' -type f | while read f; do \
+    bemhtml-syntax --format bemhtml -Qr -i "${f}" -o "${f}.js"; jscs --fix "${f}.js";\
+done
+```
+
+After checking the operability of new templates (.bemhtml.js), the old templates (.bemhtml) can be removed using:
+```bash
+find *.blocks -name '*.bemhtml' -type f -delete
+```
+
+
 # Major differences 1.x…2.x
 
 From version 2.x there is no more templates compilation (and as result much faster build time). Also rxecution performance increased.
