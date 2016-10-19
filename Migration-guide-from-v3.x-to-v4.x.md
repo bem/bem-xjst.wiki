@@ -2,4 +2,24 @@
 
 ## Steps to migrate
 
-1. **Optional**: Use `wrap()` instead of `def()(function() { return { block: 'wrapper', content: applyNext() }; })`;
+1. Use 
+
+```js
+block('b1').wrap()(function() {
+  return {
+    block: 'wrap',
+    content: this.ctx
+  };
+});
+```
+
+instead of 
+
+```js
+block('b1').wrap().def()(function() {
+  return applyCtx({
+    block: 'wrap',
+    content: this.ctx
+  });
+});
+```
