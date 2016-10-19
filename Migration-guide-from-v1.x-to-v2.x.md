@@ -2,4 +2,4 @@
 
 ## Steps to migrate
 
-Do not use `apply.call(BEMJSON)`. Use `apply(BEMJSON)`.
+TBD
