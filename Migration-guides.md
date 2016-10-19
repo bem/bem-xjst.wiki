@@ -1,4 +1,4 @@
-* [from v1.x to v2.x](https://github.com/bem/bem-xjst/wiki/Migration-guide-from-v1.x-to-v2.x)
+* [from v1.x to v2.x](https://github.com/bem/bem-xjst/wiki/Notable-changes-between-bem-xjst@1.x-and-bem-xjst@2.x#new-responsibility-and-changes)
 * [from v2.x to v3.x](https://github.com/bem/bem-xjst/wiki/Migration-guide-from-v2.x-to-v3.x)
 * [from v3.x to v4.x](https://github.com/bem/bem-xjst/wiki/Migration-guide-from-v3.x-to-v4.x)
 * [from v4.x to v5.x](https://github.com/bem/bem-xjst/wiki/Migration-guide-from-v4.x-to-v5.x)
