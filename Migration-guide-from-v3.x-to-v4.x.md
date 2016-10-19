@@ -2,7 +2,7 @@
 
 ## Steps to migrate
 
-1. Use 
+Use 
 
 ```js
 block('b1').wrap()(function() {
