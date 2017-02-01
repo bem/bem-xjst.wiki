@@ -2,7 +2,7 @@
 
 ## Steps to migrate
 
-1. You need to replace `mix()` to  `addMix()` and  `attrs()` to `addAttrs()`. Behaviour will be the same.
+1. You need to replace `mix()` to  `addMix()`, `attrs()` to `addAttrs()`, `js()` to  `addJs()`. Behaviour will be the same.
 
 2. If you develop common library you must use `add*`-modes as users may need to extend template values via BEMJSON.
 
